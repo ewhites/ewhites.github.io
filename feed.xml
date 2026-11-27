@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Ethan White</title>
+    <link>https://ethan.guru/blog.html</link>
+    <atom:link href="https://ethan.guru/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Physics, projects, and plain-language write-ups of new papers.</description>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 21 Oct 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>How to learn physics</title>
+      <link>https://ethan.guru/posts/how-to-learn-physics.html</link>
+      <guid isPermaLink="true">https://ethan.guru/posts/how-to-learn-physics.html</guid>
+      <pubDate>Wed, 21 Oct 2026 12:00:00 +0000</pubDate>
+      <category>Physics</category>
+      <description>The textbooks and other resources I&#x27;d use to learn physics efficiently, picked up over 4 years of physics study and research.</description>
+    </item>
+  </channel>
+</rss>

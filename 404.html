@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found · Ethan White</title>
+<meta name="robots" content="noindex">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  /* 404 only: the "measure a cell" honeycomb game */
+  .lost-path { font-family: var(--font-mono); font-size: 0.9em; background: var(--surface); padding: 1px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+  .hive-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .hive { width: 100%; max-width: 520px; height: auto; display: block; touch-action: manipulation; }
+  .cell { cursor: pointer; outline: none; }
+  .cell polygon { fill: #F6CE73; stroke: #fff; stroke-width: 3; transition: fill .25s ease, opacity .4s ease, transform .25s ease; transform-box: fill-box; transform-origin: center; }
+  .cell.possible:hover polygon, .cell.possible:focus-visible polygon { fill: #E8A31C; }
+  .cell:focus-visible polygon { stroke: var(--focus); stroke-width: 4; }
+  .cell text { font-family: var(--font-mono); font-size: 15px; font-weight: 600; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+  .cell.ruled-out { cursor: default; }
+  .cell.ruled-out polygon { fill: #e3e6eb; opacity: 0.7; }
+  .cell.measured polygon { fill: var(--c, #F2B33D); stroke: #1F2A44; stroke-width: 2.5; }
+  .cell.measured text { fill: #1F2A44; }
+  .cell.found polygon { fill: #1F2A44; animation: pop .5s ease; }
+  .cell.found .doc { opacity: 1; }
+  .cell .doc { opacity: 0; transition: opacity .3s ease .15s; pointer-events: none; }
+  .hive.done .cell:not(.found) polygon { opacity: 0.35; }
+  .hive.done .cell { cursor: default; }
+  /* Unmeasured cells shimmer: the page could be in any of them */
+  .cell.possible polygon { animation: shimmer 2.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  @keyframes shimmer { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+  @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.18); } 100% { transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .cell polygon { animation: none !important; transition: none; } }
+  .hive-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); }
+  .hive-stats b { color: var(--fg); font-weight: 600; }
+  .hive-msg { text-align: center; min-height: 1.6em; max-width: 46ch; }
+  .legend-scale { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--muted); font-family: var(--font-mono); }
+  .legend-scale i { display: inline-block; width: 110px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, #E8731C, #F2B33D, #FBE3A6); }
+  .burst { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 20; }
+  .burst span { position: absolute; width: 14px; height: 16px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); animation: fall var(--t, 1.6s) cubic-bezier(.2,.6,.4,1) forwards; }
+  @keyframes fall { from { transform: translate(0, 0) rotate(0); opacity: 1; } to { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="/">Ethan White</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/blog.html">Blog</a>
+      <a href="/resume.html">Resume</a>
+      <a href="/consulting.html">Consulting</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stack">
+    <p class="eyebrow">Error 404</p>
+    <h1>This cell is empty</h1>
+    <p class="lede">There's nothing at <span class="lost-path" data-path>this address</span>. The page moved, never existed, or (until somebody looks) both.</p>
+  </div>
+
+  <section class="section" aria-labelledby="game">
+    <h2 id="game">Find where it went</h2>
+    <p>The page is hiding in one cell of this hive. Measure a cell to learn how many steps away the page is. Cells where it can't be fade out, and the possibilities collapse until there's only one place left.</p>
+    <div class="hive-wrap">
+      <svg class="hive" viewBox="0 0 520 470" role="group" aria-label="Honeycomb board. Choose a cell to measure it." data-hive></svg>
+      <div class="hive-stats" aria-live="polite">
+        <span>Measurements <b data-tries>0</b></span>
+        <span>Possible cells <b data-left>37</b></span>
+        <span>Best <b data-best>–</b></span>
+      </div>
+      <div class="legend-scale" aria-hidden="true">close <i></i> far</div>
+      <p class="hive-msg" data-msg role="status">Pick any cell to start.</p>
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn" type="button" data-reset>New hive</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="out">
+    <h2 id="out">Or skip the physics</h2>
+    <div class="btn-row">
+      <a class="btn" href="/">Home</a>
+      <a class="btn" href="/blog.html">Blog</a>
+      <a class="btn" href="/resume.html">Resume</a>
+      <a class="btn" href="/consulting.html">Consulting</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Ethan White</span>
+    <ul>
+      <li><a class="icon-link" href="mailto:ethanwhiiite@gmail.com" aria-label="Email"><img src="/assets/icons/email.png" alt="Email" width="28" height="28"></a></li>
+      <li><a class="icon-link" href="https://www.linkedin.com/in/ewhites" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="/assets/icons/linkedin.png" alt="LinkedIn" width="28" height="28"></a></li>
+      <li><a class="icon-link" href="https://github.com/ewhites" target="_blank" rel="noopener" aria-label="GitHub"><img src="/assets/icons/github.png" alt="GitHub" width="28" height="28"></a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var path = location.pathname + location.search;
+  var pathEl = document.querySelector("[data-path]");
+  if (pathEl && path && path !== "/404.html") pathEl.textContent = path;
+
+  var SVG = "http://www.w3.org/2000/svg";
+  var svg = document.querySelector("[data-hive]");
+  var triesEl = document.querySelector("[data-tries]");
+  var leftEl = document.querySelector("[data-left]");
+  var bestEl = document.querySelector("[data-best]");
+  var msgEl = document.querySelector("[data-msg]");
+  var RADIUS = 3;           // board is a hexagon of hexagons: 37 cells
+  var SIZE = 38;            // hex "radius" in SVG units
+  var CX = 260, CY = 235;
+  var HOT = [232, 115, 28], WARM = [242, 179, 61], COOL = [251, 227, 166];
+
+  var cells = [], target = null, tries = 0, done = false;
+  var best = null;
+  try { best = Number(localStorage.getItem("hive-best")) || null; } catch (e) {}
+  if (best) bestEl.textContent = best;
+
+  function dist(a, b) { return (Math.abs(a.q - b.q) + Math.abs(a.r - b.r) + Math.abs(a.q + a.r - b.q - b.r)) / 2; }
+  function mix(a, b, t) { return "rgb(" + a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); }).join(",") + ")"; }
+  function heat(d) { var t = d / (2 * RADIUS); return t < 0.5 ? mix(HOT, WARM, t * 2) : mix(WARM, COOL, (t - 0.5) * 2); }
+
+  function hexPoints(x, y) {
+    var pts = [];
+    for (var i = 0; i < 6; i++) {
+      var a = Math.PI / 180 * (60 * i - 90);
+      pts.push((x + SIZE * Math.cos(a)).toFixed(1) + "," + (y + SIZE * Math.sin(a)).toFixed(1));
+    }
+    return pts.join(" ");
+  }
+
+  function build() {
+    svg.textContent = "";
+    cells = [];
+    for (var q = -RADIUS; q <= RADIUS; q++) {
+      for (var r = Math.max(-RADIUS, -q - RADIUS); r <= Math.min(RADIUS, -q + RADIUS); r++) {
+        var x = CX + SIZE * Math.sqrt(3) * (q + r / 2);
+        var y = CY + SIZE * 1.5 * r;
+        var g = document.createElementNS(SVG, "g");
+        g.setAttribute("class", "cell possible");
+        g.setAttribute("tabindex", "0");
+        g.setAttribute("role", "button");
+        g.style.setProperty("--d", (Math.random() * -2.6).toFixed(2) + "s");
+        var poly = document.createElementNS(SVG, "polygon");
+        poly.setAttribute("points", hexPoints(x, y));
+        var label = document.createElementNS(SVG, "text");
+        label.setAttribute("x", x.toFixed(1));
+        label.setAttribute("y", y.toFixed(1));
+        // the page icon, shown when found
+        var doc = document.createElementNS(SVG, "path");
+        doc.setAttribute("class", "doc");
+        doc.setAttribute("d", "M" + (x - 9) + " " + (y - 12) + "h12l6 6v18h-18z M" + (x + 3) + " " + (y - 12) + "v6h6 M" + (x - 5) + " " + (y + 1) + "h10 M" + (x - 5) + " " + (y + 6) + "h10");
+        doc.setAttribute("fill", "none");
+        doc.setAttribute("stroke", "#F2B33D");
+        doc.setAttribute("stroke-width", "2");
+        doc.setAttribute("stroke-linejoin", "round");
+        g.appendChild(poly); g.appendChild(label); g.appendChild(doc);
+        svg.appendChild(g);
+        var cell = { q: q, r: r, g: g, label: label, possible: true, measured: false };
+        g.setAttribute("aria-label", "Unmeasured cell");
+        g.addEventListener("click", measure.bind(null, cell));
+        g.addEventListener("keydown", function (c) { return function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); measure(c); }
+        }; }(cell));
+        cells.push(cell);
+      }
+    }
+    target = cells[Math.floor(Math.random() * cells.length)];
+    tries = 0; done = false;
+    svg.classList.remove("done");
+    update("Pick any cell to start.");
+  }
+
+  function update(msg) {
+    triesEl.textContent = tries;
+    leftEl.textContent = cells.filter(function (c) { return c.possible; }).length;
+    if (msg) msgEl.textContent = msg;
+  }
+
+  function measure(cell) {
+    if (done || cell.measured || !cell.possible && cell !== target) {
+      if (!done && !cell.measured) msgEl.textContent = "The page can't be there. Try a cell that's still lit.";
+      return;
+    }
+    tries++;
+    cell.measured = true;
+    if (cell === target) return found(cell);
+
+    var d = dist(cell, target);
+    cell.g.classList.add("measured");
+    cell.g.classList.remove("possible");
+    cell.g.style.setProperty("--c", heat(d));
+    cell.label.textContent = d;
+    cell.g.setAttribute("aria-label", "Measured: the page is " + d + (d === 1 ? " step" : " steps") + " away");
+    cells.forEach(function (c) {
+      if (c.possible && (c === cell || dist(c, cell) !== d)) {
+        c.possible = false;
+        c.g.classList.remove("possible");
+        if (!c.measured) { c.g.classList.add("ruled-out"); c.g.setAttribute("aria-label", "Ruled out"); }
+      }
+    });
+    var left = cells.filter(function (c) { return c.possible; }).length;
+    update(left === 1
+      ? "Only one cell is left. You know where it is."
+      : d === 1 ? "Warm. It's right next door." : "It's " + d + " steps away. " + left + " cells could still hold it.");
+  }
+
+  function found(cell) {
+    done = true;
+    cell.g.classList.remove("possible");
+    cell.g.classList.add("found");
+    cell.g.setAttribute("aria-label", "Found the page");
+    svg.classList.add("done");
+    var record = !best || tries < best;
+    if (record) { best = tries; bestEl.textContent = best; try { localStorage.setItem("hive-best", String(best)); } catch (e) {} }
+    update(tries === 1
+      ? "First try. That's not measurement, that's luck."
+      : "Found it in " + tries + " measurements." + (record ? " A new best." : "") + " Shame it's still a 404.");
+    burst();
+  }
+
+  function burst() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = svg.getBoundingClientRect();
+    var layer = document.createElement("div");
+    layer.className = "burst";
+    var colors = ["#F2B33D", "#1F2A44", "#4285F4", "#EA4335", "#34A853", "#FBBC05"];
+    for (var i = 0; i < 40; i++) {
+      var s = document.createElement("span");
+      var a = Math.random() * Math.PI * 2, v = 120 + Math.random() * 260;
+      s.style.left = (box.left + box.width / 2) + "px";
+      s.style.top = (box.top + box.height / 2) + "px";
+      s.style.background = colors[i % colors.length];
+      s.style.setProperty("--x", (Math.cos(a) * v).toFixed(0) + "px");
+      s.style.setProperty("--y", (Math.sin(a) * v + 160).toFixed(0) + "px");
+      s.style.setProperty("--r", (Math.random() * 720 - 360).toFixed(0) + "deg");
+      s.style.setProperty("--t", (1.2 + Math.random()).toFixed(2) + "s");
+      layer.appendChild(s);
+    }
+    document.body.appendChild(layer);
+    setTimeout(function () { layer.remove(); }, 2600);
+  }
+
+  document.querySelector("[data-reset]").addEventListener("click", build);
+  build();
+})();
+</script>
+</body>
+</html>

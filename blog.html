@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Ethan White" href="/feed.xml">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ethan White · Blog</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -10,8 +14,9 @@
 <meta property="og:site_name" content="Ethan White">
 <meta property="og:title" content="Ethan White · Blog">
 <meta property="og:description" content="Physics, projects I'm working on, and simple write-ups of new papers.">
-<meta property="og:url" content="https://ewhites.github.io/blog.html">
-<meta property="og:image" content="https://ewhites.github.io/assets/og-image.png">
+<meta property="og:url" content="https://ethan.guru/blog.html">
+<link rel="canonical" href="https://ethan.guru/blog.html">
+<meta property="og:image" content="https://ethan.guru/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Ethan White: physics and math grad, Claude Corps Fellow, M.S. Computer Science at Georgia Tech">
@@ -44,12 +49,14 @@
       <span class="tag" data-tag="paper">Paper notes</span>
       <span class="tag" data-tag="note">Notes</span>
     </div>
+    <p class="form-hint"><a class="rss-link" href="feed.xml"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2.5" fill="currentColor"/><path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Subscribe with RSS</a></p>
   </div>
 
   <section class="section" aria-label="All posts">
     <!--
       TO ADD A POST: copy one <li> block below, paste it at the TOP of the list (newest first),
       and change the date, tag, link, title, and summary.
+      Then run `python scripts/build_feeds.py` to update feed.xml and sitemap.xml.
       Tags: physics (blue), project (green), paper (red), note (yellow).
     -->
     <ul class="post-list">

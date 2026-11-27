@@ -406,3 +406,8 @@ fieldset.field legend { width: 100%; }
 .comment-body { white-space: pre-wrap; overflow-wrap: anywhere; }
 .comment-form { margin-top: 12px; }
 .comment-form h3 { font-size: 1.05rem; }
+
+/* RSS link on the blog page */
+.rss-link { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); text-decoration: none; }
+.rss-link svg { color: #F2B33D; }
+.rss-link:hover { color: var(--fg); text-decoration: underline; }

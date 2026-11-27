@@ -293,7 +293,68 @@ img.cover.card-art { aspect-ratio: 1.586 / 1; }
 .snow-axis { display: flex; justify-content: space-between; color: var(--muted); font-family: var(--font-mono); font-size: 0.75rem; }
 .snow-summary { margin: 0; padding-top: 10px; border-top: 1px solid var(--line); }
 
-/* ---------- Forms (contact page + comment box) ---------- */
+/* ---------- Consulting (Polyhex) ---------- */
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { width: 56px; height: 56px; display: block; }
+.brand-name { font-weight: 600; font-size: 1.25rem; letter-spacing: -0.01em; }
+
+.carousel { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.case { display: flex; flex-direction: column; }
+.case[hidden] { display: none; }
+.case-empty { padding: 24px; gap: 8px; background: var(--surface); border-left: 4px solid #F1B43E; }
+.case-img { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; display: block; background: var(--surface); }
+.case-body { padding: 20px 24px; display: flex; flex-direction: column; gap: 8px; }
+.case-outcome { font-weight: 500; }
+.case-outcome::before { content: "Result: "; color: var(--muted); font-weight: 400; }
+.carousel-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-top: 1px solid var(--line); }
+.carousel-controls[hidden] { display: none; }
+.carousel-btn {
+  font: inherit; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line);
+  background: var(--bg); color: var(--fg); cursor: pointer;
+}
+.carousel-btn:hover { background: var(--surface); }
+.carousel-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.carousel-dot { width: 24px; height: 24px; border: 0; padding: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.carousel-dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.carousel-dot[aria-current="true"]::before { background: #1F2B45; }
+
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: flex; flex-direction: column; gap: 18px; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 14px; row-gap: 4px; }
+.steps li::before {
+  content: counter(step); grid-row: 1 / span 2;
+  width: 32px; height: 32px; display: grid; place-items: center;
+  font-family: var(--font-mono); font-size: 0.9rem; color: #fff; background: #1F2B45;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); /* hexagon, like the logo */
+}
+.steps h3, .steps p { grid-column: 2; }
+.steps p { color: var(--muted); }
+
+.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.cards li { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.cards p { color: var(--muted); font-size: 0.95rem; }
+@media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
+
+.faq { border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); padding-block: 14px; }
+.faq summary { cursor: pointer; font-weight: 600; }
+.faq details p { margin-top: 8px; color: var(--muted); }
+
+/* Form pages */
+.field select {
+  font: inherit; font-size: 1rem; color: var(--fg); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; width: 100%;
+}
+.field select:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; border-color: transparent; }
+.field .hint { color: var(--muted); font-size: 0.88rem; }
+.req { color: var(--red); }
+fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
+fieldset.field legend { font-weight: 500; font-size: 0.95rem; padding: 0; margin-bottom: 6px; }
+.checks { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.checks label { display: inline-flex; align-items: center; gap: 8px; font-weight: 400; }
+.checks input { width: 18px; height: 18px; accent-color: #1F2B45; margin: 0; }
+.form-group-title { margin-top: 12px; padding-top: 20px; border-top: 1px solid var(--line); }
+
+/* ---------- Forms (consulting forms + comment box) ---------- */
 .form { display: flex; flex-direction: column; gap: 16px; }
 .field { display: flex; flex-direction: column; gap: 6px; }
 .field label { font-weight: 500; font-size: 0.95rem; }

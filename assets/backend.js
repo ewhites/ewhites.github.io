@@ -173,27 +173,56 @@
     });
   }
 
-  // ---------- Contact form ----------
-  function setUpContact(form) {
+  // ---------- Consulting forms (consulting-request.html, consulting-volunteer.html) ----------
+  // <form data-apply="project|volunteer">. Every named field is sent as an answer; the backend keeps
+  // only the fields it knows for that kind. Checkbox groups (same name) are joined with ", ".
+  function labelFor(form, el) {
+    var group = el.closest("fieldset");
+    if (group && el.type === "checkbox") return group.querySelector("legend").textContent.replace(/\s*\*$/, "");
+    var label = form.querySelector('label[for="' + el.id + '"]');
+    return label ? label.textContent.replace(/\s*\*$/, "") : el.name;
+  }
+
+  function setUpApplication(form) {
+    var kind = form.getAttribute("data-apply");
     if (!CONFIGURED) {
       form.hidden = true;
-      var fallback = document.querySelector("[data-contact-fallback]");
+      var fallback = document.querySelector("[data-apply-fallback]");
       if (fallback) fallback.hidden = false;
       return;
     }
-    connectForm(form, "/contact", function () {
-      var name = value(form, "name"), email = value(form, "email"), message = value(form, "message");
-      if (!name) return "Please enter your name.";
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "Please enter a valid email so I can reply.";
-      if (!message) return "Please write a message.";
-      return { name: name, email: email, message: message };
+    connectForm(form, "/apply", function () {
+      var answers = {}, missing = [];
+      Array.prototype.forEach.call(form.elements, function (el) {
+        if (!el.name || el.name === "website" || el.type === "submit" || el.closest(".hp")) return;
+        if (el.type === "checkbox") {
+          if (el.checked) answers[el.name] = answers[el.name] ? answers[el.name] + ", " + el.value : el.value;
+          else if (!(el.name in answers)) answers[el.name] = "";
+          return;
+        }
+        if (el.type === "radio") { if (el.checked) answers[el.name] = el.value; else if (!(el.name in answers)) answers[el.name] = ""; return; }
+        answers[el.name] = (el.value || "").trim();
+        if (el.required && !answers[el.name]) missing.push(labelFor(form, el));
+      });
+      form.querySelectorAll("fieldset[data-required]").forEach(function (fs) {
+        var name = fs.querySelector("input").name;
+        if (!answers[name]) missing.push(labelFor(form, fs.querySelector("input")));
+      });
+      if (missing.length) return "Please fill in: " + missing.join("; ").replace(/[^?]$/, "$&.");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(answers.email)) return "Please enter a valid email so I can reply.";
+      var name = answers.name, email = answers.email;
+      delete answers.name; delete answers.email;
+      return { kind: kind, name: name, email: email, answers: answers };
     }, function (say) {
-      say("Thanks! Your message is on its way. I'll reply by email.", "ok");
+      say(kind === "volunteer"
+        ? "Thanks for applying! I read every application and will email you soon."
+        : "Thanks! I got your request and will email you within a week to set up a call.", "ok");
+      form.querySelector(".form-status").scrollIntoView({ block: "center" });
     });
   }
 
   var commentsSection = document.getElementById("comments");
   if (commentsSection) setUpComments(commentsSection);
-  var contactForm = document.querySelector("form[data-contact]");
-  if (contactForm) setUpContact(contactForm);
+  var applyForm = document.querySelector("form[data-apply]");
+  if (applyForm) setUpApplication(applyForm);
 })();

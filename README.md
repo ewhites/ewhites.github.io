@@ -38,7 +38,7 @@ Tags and their colors: `physics` (blue), `project` (green), `paper` (red), `note
 
 These run on a small free backend in a separate folder, `site-api` (a Cloudflare Worker). Its README has the one-time setup.
 
-- **Consulting forms** (`consulting-request.html`, `consulting-volunteer.html`): each submission is emailed to you. Hit Reply to answer the person. To add or rename a question, change the form page *and* the `FORMS` list in `site-api/src/index.js` (the backend ignores fields it doesn't know).
+- **Consulting forms** (`consulting-request.html`, `consulting-volunteer.html`): each submission is emailed to you. Hit Reply to answer the person. To add or rename a question, change the form page *and* the `FORMS` list in `site-api/src/index.js` (the backend ignores fields it doesn't know). The volunteer form takes an optional resume (PDF or Word, up to 2 MB). It arrives as an email attachment and is not stored anywhere else.
 - **Comments** appear at the bottom of every post. New comments are emailed to you with Approve and Delete links and stay hidden until you approve them.
 - Each post only shows its own comments, matched by the post's file name. New posts made from `posts/_template.html` get comments automatically. **Don't rename a post's file after people comment on it**, or its comments won't show.
 - Until the two `REPLACE-ME` values at the top of `assets/backend.js` are filled in, the comment boxes and consulting forms stay hidden (the form pages show an email link instead).

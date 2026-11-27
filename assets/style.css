@@ -346,19 +346,40 @@ img.cover.card-art { aspect-ratio: 1.586 / 1; }
 }
 .field select:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; border-color: transparent; }
 .field .hint { color: var(--muted); font-size: 0.88rem; }
+.field .hint.bad { color: #c5221f; }
+.field input[type="file"] { font: inherit; font-size: 0.95rem; color: var(--muted); max-width: 100%; }
+.field input[type="file"]::file-selector-button {
+  font: inherit; font-size: 0.95rem; font-weight: 500; color: var(--fg); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; margin-right: 12px; cursor: pointer;
+}
+.field input[type="file"]::file-selector-button:hover { background: var(--surface); }
+.field input[type="file"]:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 8px; }
 .req { color: var(--red); }
 fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 fieldset.field legend { font-weight: 500; font-size: 0.95rem; padding: 0; margin-bottom: 6px; }
-.checks { display: flex; flex-wrap: wrap; gap: 8px 18px; }
-.checks label { display: inline-flex; align-items: center; gap: 8px; font-weight: 400; }
-.checks input { width: 18px; height: 18px; accent-color: #1F2B45; margin: 0; }
+/* Skill picker: each checkbox is a pill you click to toggle */
+.checks { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 4px 0; }
+.checks label {
+  display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+  padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px;
+  font-weight: 400; font-size: 0.95rem; line-height: 1.2; cursor: pointer; user-select: none;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.checks label:hover { background: var(--surface); }
+.field .checks input {
+  width: 16px; height: 16px; flex: none; margin: 0; padding: 0; border: 0;
+  accent-color: #1F2B45; cursor: pointer;
+}
+.checks label:has(input:checked) { border-color: #1F2B45; background: #FDF3DC; font-weight: 500; }
+.checks label:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+fieldset.field legend { width: 100%; }
 .form-group-title { margin-top: 12px; padding-top: 20px; border-top: 1px solid var(--line); }
 
 /* ---------- Forms (consulting forms + comment box) ---------- */
 .form { display: flex; flex-direction: column; gap: 16px; }
 .field { display: flex; flex-direction: column; gap: 6px; }
 .field label { font-weight: 500; font-size: 0.95rem; }
-.field input, .field textarea {
+.field input:not([type="checkbox"]):not([type="file"]), .field textarea {
   font: inherit; font-size: 1rem; color: var(--fg); background: var(--bg);
   border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; width: 100%;
 }

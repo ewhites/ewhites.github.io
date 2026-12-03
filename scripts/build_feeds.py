@@ -14,7 +14,7 @@ from pathlib import Path
 
 SITE = "https://ethan.guru"
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ["", "blog.html", "resume.html", "consulting.html", "consulting-request.html", "consulting-volunteer.html"]
+PAGES = ["", "blog.html", "resume.html"]
 
 LI_RE = re.compile(r"<li>(.*?)</li>", re.S)
 DATE_RE = re.compile(r'<time datetime="(\d{4}-\d{2}-\d{2})"')

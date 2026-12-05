@@ -43,7 +43,6 @@ body.ugc main a:hover { color: inherit; }
 .ugc .u-rec-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--rec); flex: none; animation: rec 1.4s steps(2, jump-none) infinite; }
 @keyframes rec { 50% { opacity: 0.2; } }
 .ugc h1 { font-size: clamp(2.6rem, 7vw, 5.4rem); line-height: 0.92; font-weight: 900; max-width: 11ch; text-wrap: balance; }
-.ugc .u-hero-sub { font-size: clamp(1.08rem, 1.8vw, 1.3rem); line-height: 1.45; max-width: 36ch; font-weight: 500; }
 
 /* ---------- Phone ---------- */
 .ugc .u-phone {
@@ -147,10 +146,7 @@ body.ugc main a:hover { color: inherit; }
   padding: 5px 10px; border-radius: 999px; background: var(--chroma); color: var(--ink);
   font: 800 0.75rem/1 var(--u-font); font-stretch: 112%;
 }
-.ugc .u-card h3 { font: 750 1.06rem/1.2 var(--u-font); font-stretch: 108%; letter-spacing: -0.01em; }
-.ugc .u-card-meta { color: var(--muted); font-size: 0.88rem; }
-.ugc .u-card-beats { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 0.88rem; line-height: 1.4; }
-.ugc .u-card-beats b { font-weight: 700; font-variant-numeric: tabular-nums; margin-right: 6px; }
+.ugc .u-type { margin: 0; text-align: center; font: 750 1.02rem/1.2 var(--u-font); font-stretch: 112%; letter-spacing: -0.01em; }
 /* ---------- Why me ---------- */
 .ugc .u-about-side { display: flex; flex-direction: column; gap: 22px; }
 .ugc .u-headshot { display: block; width: 100%; max-width: 260px; aspect-ratio: 4 / 5; border-radius: 22px; object-fit: cover; background: var(--soft); }

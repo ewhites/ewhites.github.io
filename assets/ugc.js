@@ -3,11 +3,10 @@
    To add or change a sample, edit SAMPLES. Each one is a 9:16 card. The page shows the first 5.
      {
        title:  "Does this power bank hold 10,000 mAh?",
-       format: "Lab test",                 // problem-solution, skeptic, unboxing, testimonial, ...
+       format: "Product test",             // 1-2 words, shown under the card: Talking head, Problem-solution, Unboxing, Testimonial, GRWM, ...
        length: "35s",
-       niche:  "Tech & apps",              // shown under the card
+       niche:  "Tech & apps",              // shown in the frame
        hooks:  ["Hook A", "Hook B", "Hook C"],
-       beats:  [["0–3s", "What happens"], ...],
        src:    "assets/ugc/power-bank.mp4", // optional. Without it the card shows as a storyboard
        poster: "assets/ugc/power-bank.jpg", // optional still frame for the video
        featured: true                      // optional. Shows the "Signature format" badge
@@ -16,17 +15,11 @@
 var SAMPLES = [
   {
     title: "Does this power bank hold 10,000 mAh?",
-    format: "Lab test", length: "35s", niche: "Tech & apps", featured: true,
+    format: "Product test", length: "35s", niche: "Tech & apps", featured: true,
     hooks: [
       "This power bank says 10,000 mAh. I measured it.",
       "I put a $25 power bank on a lab bench.",
       "Stop trusting the number on the box."
-    ],
-    beats: [
-      ["0–3s", "Hook to camera, product in hand"],
-      ["3–12s", "Drain it into a USB meter, as a timelapse"],
-      ["12–25s", "The real number, and why it reads lower"],
-      ["25–35s", "Who it's still great for, and one thing I'd change"]
     ]
   },
   {
@@ -36,27 +29,15 @@ var SAMPLES = [
       "I had 87 tabs open. Again.",
       "Your laptop isn't slow. You have 87 tabs open.",
       "This is what 87 tabs does to a laptop."
-    ],
-    beats: [
-      ["0–3s", "Hook over a screen full of tabs"],
-      ["3–8s", "The fan spins up, the browser freezes"],
-      ["8–18s", "The app groups everything in one click"],
-      ["18–24s", "Clean screen, app named on camera, link below"]
     ]
   },
   {
     title: "The budgeting app that stayed",
-    format: "Skeptic", length: "30s", niche: "Money",
+    format: "Talking head", length: "30s", niche: "Money",
     hooks: [
       "I quit every budgeting app by February.",
       "I've deleted four budgeting apps. This one stayed.",
       "Budgeting apps don't work for me. Except one."
-    ],
-    beats: [
-      ["0–3s", "Hook to camera, thumb over Delete App"],
-      ["3–8s", "Why the others failed: too much logging"],
-      ["8–18s", "Screen demo on sample data: it sorts itself"],
-      ["18–30s", "Still using it in March, and the link"]
     ]
   },
   {
@@ -66,26 +47,15 @@ var SAMPLES = [
       "Six weeks ago I stopped taking notes in lecture.",
       "I let an AI take my grad school notes for six weeks.",
       "My notes got better when I stopped writing them."
-    ],
-    beats: [
-      ["0–3s", "Hook to camera, laptop closed"],
-      ["3–15s", "Week one: what I expected"],
-      ["15–35s", "Week six: what changed, and one real con"],
-      ["35–45s", "Who it's for, and who should skip it"]
     ]
   },
   {
     title: "A grad student's morning",
-    format: "Day in the life", length: "30s", niche: "Lifestyle",
+    format: "GRWM", length: "30s", niche: "Lifestyle",
     hooks: [
       "6:40 a.m. in Boston, grad school edition.",
       "The three things that run my mornings.",
       "My morning routine, minus the 5 a.m. stuff."
-    ],
-    beats: [
-      ["0–3s", "Hook over the first shot of the day"],
-      ["3–22s", "Coffee, commute, desk, with the product as step two"],
-      ["22–30s", "The one thing I'd keep, and the link"]
     ]
   }
 ];
@@ -253,7 +223,7 @@ var SAMPLES = [
       frame.appendChild(cap);
       var meta = el("div", "u-frame-meta");
       meta.setAttribute("aria-hidden", "true");
-      meta.appendChild(el("span", "", sample.format));
+      meta.appendChild(el("span", "", sample.niche));
       meta.appendChild(el("span", "", sample.length));
       frame.appendChild(meta);
 
@@ -308,16 +278,7 @@ var SAMPLES = [
       var li = el("li", "u-card");
       li.dataset.niche = s.niche;
       li.appendChild(s.src ? videoFrame(s) : storyboard(s));
-      li.appendChild(el("h3", "", s.title));
-      li.appendChild(el("p", "u-card-meta", s.src ? s.format + ", " + s.length + ", " + s.niche : s.niche));
-      var beats = el("ul", "u-card-beats");
-      s.beats.forEach(function (b) {
-        var item = el("li");
-        item.appendChild(el("b", "", b[0]));
-        item.appendChild(document.createTextNode(b[1]));
-        beats.appendChild(item);
-      });
-      li.appendChild(beats);
+      li.appendChild(el("p", "u-type", s.format));
       list.appendChild(li);
     });
   })();

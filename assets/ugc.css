@@ -21,7 +21,6 @@ body.ugc main a:hover { color: inherit; }
 }
 .ugc h1, .ugc h2 { font-family: var(--u-font); font-stretch: 125%; font-weight: 800; letter-spacing: -0.02em; }
 .ugc h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); line-height: 1.02; }
-.ugc .u-note { color: var(--muted); font-size: 0.95rem; max-width: 60ch; }
 
 /* ---------- Buttons (every button in a group shares one background) ---------- */
 .ugc .u-actions { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -33,8 +32,6 @@ body.ugc main a:hover { color: inherit; }
 }
 .ugc .u-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 0 var(--ink); color: var(--ink); }
 .ugc .u-btn:active { transform: none; box-shadow: none; }
-.ugc .u-btn-ink { background: var(--ink); color: var(--paper); } /* used only where the button stands alone */
-.ugc .u-btn-ink:hover { color: var(--paper); box-shadow: 0 4px 0 var(--chroma); }
 .ugc :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .ugc .u-hero :focus-visible { outline-color: var(--paper); box-shadow: 0 0 0 6px var(--ink); }
 
@@ -91,35 +88,33 @@ body.ugc main a:hover { color: inherit; }
 .ugc .u-hook-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 12px; }
 .ugc .u-phase { font-weight: 700; font-stretch: 112%; min-width: 8.5em; text-align: right; font-variant-numeric: tabular-nums; }
 
-/* Segmented A/B/C and filter chips: same background at rest; only the selected one is marked */
+/* Segmented A/B/C: same background at rest; only the selected one is marked */
 .ugc .u-seg { display: inline-flex; gap: 6px; }
-.ugc .u-seg button, .ugc .u-pause, .ugc .u-chips button {
+.ugc .u-seg button, .ugc .u-pause {
   font: 700 0.95rem/1 var(--u-font); color: var(--ink); background: var(--paper);
   border: 2px solid var(--ink); border-radius: 999px; cursor: pointer;
   transition: background-color .15s ease, color .15s ease;
 }
 .ugc .u-seg button { width: 40px; height: 40px; }
 .ugc .u-pause { height: 40px; padding: 0 14px; }
-.ugc .u-seg button[aria-pressed="true"], .ugc .u-chips button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.ugc .u-seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 
 /* ---------- Sections ---------- */
 .ugc .u-section { padding-block: clamp(56px, 8vw, 96px) 0; }
 .ugc .u-section:last-of-type { padding-bottom: clamp(64px, 9vw, 110px); }
-.ugc .u-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 32px; margin-bottom: 22px; }
 .ugc .u-two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 48px; align-items: start; }
 
-/* ---------- Samples reel ---------- */
-.ugc .u-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.ugc .u-chips button { padding: 9px 16px; }
-.ugc .u-reel-wrap { margin-top: 28px; }
-.ugc .u-reel {
-  list-style: none; margin: 0; padding: 4px max(20px, calc((100vw - 1120px) / 2 + 20px)) 20px;
-  display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory;
-  scroll-padding-inline: max(20px, calc((100vw - 1120px) / 2 + 20px));
-  scrollbar-width: thin;
+/* ---------- Samples: up to 5 cards in one centered row, wrapping (still centered) on smaller screens ---------- */
+.ugc .u-center { text-align: center; }
+.ugc .u-grid {
+  list-style: none; margin: 28px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 200px)); justify-content: center; gap: 28px 18px;
 }
-.ugc .u-card { flex: 0 0 236px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px; }
-.ugc .u-card[hidden] { display: none; }
+.ugc .u-card { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+@media (max-width: 860px) { /* phones and small tablets: wrap, still centered */
+  .ugc .u-grid { display: flex; flex-wrap: wrap; }
+  .ugc .u-card { flex: 0 1 200px; }
+}
 .ugc .u-frame {
   position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; padding: 0;
   border: 0; border-radius: 22px; overflow: hidden; background: var(--ink); color: var(--paper);
@@ -139,7 +134,7 @@ body.ugc main a:hover { color: inherit; }
   background-repeat: no-repeat;
 }
 .ugc .u-frame.has-video::before { display: none; }
-.ugc .u-frame .u-caption { top: 30%; font-size: 1.22rem; }
+.ugc .u-frame .u-caption { top: 30%; font-size: clamp(0.95rem, 1.5vw, 1.08rem); left: 10px; right: 10px; }
 .ugc .u-frame-meta {
   position: absolute; left: 22px; right: 22px; bottom: 22px; display: flex; justify-content: space-between; gap: 8px;
   font: 600 0.78rem/1.2 var(--u-font); color: rgba(255,255,255,.78);
@@ -156,68 +151,11 @@ body.ugc main a:hover { color: inherit; }
 .ugc .u-card-meta { color: var(--muted); font-size: 0.88rem; }
 .ugc .u-card-beats { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 0.88rem; line-height: 1.4; }
 .ugc .u-card-beats b { font-weight: 700; font-variant-numeric: tabular-nums; margin-right: 6px; }
-.ugc .u-reel-nav { display: flex; justify-content: flex-end; gap: 8px; }
-.ugc .u-arrow {
-  width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--ink); background: var(--paper); color: var(--ink);
-  display: grid; place-items: center; cursor: pointer;
-}
-.ugc .u-arrow:disabled { opacity: 0.3; cursor: default; }
-
-/* ---------- Anatomy ---------- */
-.ugc .u-anatomy-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 64px; align-items: center; }
-.ugc .u-anatomy-copy { display: flex; flex-direction: column; gap: 16px; }
-.ugc .u-anatomy-copy > p { color: var(--muted); max-width: 46ch; }
-.ugc .u-beats { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; border-top: 2px solid var(--ink); }
-.ugc .u-beats li { border-bottom: 1px solid var(--line); }
-.ugc .u-beats button {
-  width: 100%; display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: 2px 14px; align-items: baseline;
-  padding: 12px 8px; border: 0; background: none; text-align: left; cursor: pointer; font: inherit; color: var(--muted);
-  transition: color .15s ease, background-color .15s ease;
-}
-.ugc .u-beats .t { font-weight: 600; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
-.ugc .u-beats .n { font-weight: 800; font-stretch: 115%; color: var(--ink); }
-.ugc .u-beats .j { grid-column: 2; font-size: 0.93rem; }
-.ugc .u-beats button[aria-current="true"] { background: var(--soft); color: var(--ink); box-shadow: inset 4px 0 0 var(--chroma); }
-.ugc .u-anatomy-stage { display: flex; flex-direction: column; align-items: center; gap: 26px; }
-.ugc .u-phone-sm { width: 232px; }
-.ugc .u-screen-dark { background: #23292e; }
-.ugc .u-screen-dark .u-caption { top: 26%; font-size: 1.22rem; }
-.ugc .u-shot {
-  position: absolute; left: 16px; right: 16px; bottom: 18px; margin: 0; padding: 10px 12px; border-radius: 12px;
-  background: rgba(255,255,255,.1); color: rgba(255,255,255,.85); font-size: 0.82rem; line-height: 1.35;
-}
-.ugc .u-scrubber { width: 100%; max-width: 440px; position: relative; }
-.ugc .u-track { display: flex; height: 34px; border-radius: 8px; overflow: hidden; gap: 2px; }
-.ugc .u-track span {
-  display: flex; align-items: center; padding-left: 8px; overflow: hidden; white-space: nowrap;
-  font: 700 0.72rem/1 var(--u-font); background: var(--soft); color: var(--muted); transition: background-color .15s ease, color .15s ease;
-}
-.ugc .u-track span.on { background: var(--chroma); color: var(--ink); }
-.ugc .u-scrubber input[type="range"] {
-  position: absolute; left: 0; right: 0; top: 0; height: 34px; width: 100%; margin: 0;
-  -webkit-appearance: none; appearance: none; background: transparent; cursor: ew-resize;
-}
-.ugc .u-scrubber input::-webkit-slider-runnable-track { height: 34px; background: transparent; }
-.ugc .u-scrubber input::-moz-range-track { height: 34px; background: transparent; }
-.ugc .u-scrubber input::-webkit-slider-thumb {
-  -webkit-appearance: none; width: 6px; height: 46px; margin-top: -6px; border-radius: 3px; background: var(--ink); border: 0;
-  box-shadow: 0 0 0 3px var(--paper);
-}
-.ugc .u-scrubber input::-moz-range-thumb { width: 6px; height: 46px; border-radius: 3px; background: var(--ink); border: 0; box-shadow: 0 0 0 3px var(--paper); }
-.ugc .u-scrubber input:focus-visible { outline: 3px solid var(--ink); outline-offset: 6px; border-radius: 8px; }
-.ugc .u-scale { display: flex; justify-content: space-between; margin-top: 10px; font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-
-/* ---------- Includes, about, contact ---------- */
-.ugc .u-list { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); border-top: 2px solid var(--ink); }
-.ugc .u-list dt, .ugc .u-list dd { margin: 0; padding: 13px 0; border-bottom: 1px solid var(--line); }
-.ugc .u-list dt { font-weight: 800; font-stretch: 112%; padding-right: 28px; }
-.ugc .u-list dd { color: var(--muted); }
-.ugc .u-rights { margin-top: 18px; font-size: 0.97rem; padding-left: 14px; border-left: 4px solid var(--chroma); }
+/* ---------- Why me ---------- */
+.ugc .u-about-side { display: flex; flex-direction: column; gap: 22px; }
+.ugc .u-headshot { display: block; width: 100%; max-width: 260px; aspect-ratio: 4 / 5; border-radius: 22px; object-fit: cover; background: var(--soft); }
+.ugc .u-headshot-empty { border: 2px dashed var(--line); }
 .ugc .u-about { display: flex; flex-direction: column; gap: 16px; font-size: 1.12rem; line-height: 1.6; max-width: 58ch; }
-.ugc .u-contact-body { display: flex; flex-direction: column; gap: 18px; max-width: 58ch; }
-.ugc .u-send { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; }
-.ugc .u-send li::marker { color: var(--chroma); }
-
 /* ---------- Lightbox ---------- */
 .ugc .u-lightbox { padding: 0; border: 0; background: transparent; max-width: min(420px, 92vw); overflow: visible; }
 .ugc .u-lightbox::backdrop { background: rgba(0,0,0,.82); }
@@ -231,16 +169,16 @@ body.ugc main a:hover { color: inherit; }
 
 /* ---------- Small screens ---------- */
 @media (max-width: 860px) {
-  .ugc .u-hero-grid, .ugc .u-anatomy-grid, .ugc .u-two { grid-template-columns: minmax(0, 1fr); }
+  .ugc .u-hero-grid, .ugc .u-two { grid-template-columns: minmax(0, 1fr); }
   .ugc .u-hook-demo { justify-self: center; }
-  .ugc .u-anatomy-stage { order: -1; }
 }
 @media (max-width: 420px) {
   .ugc .u-phone { width: 248px; }
-  .ugc .u-phone-sm { width: 216px; }
-  .ugc .u-card { flex-basis: 212px; }
-  .ugc .u-list { grid-template-columns: minmax(0, 1fr); }
-  .ugc .u-list dt { padding-bottom: 0; border-bottom: 0; }
+  .ugc .u-grid { gap: 24px 12px; }
+  .ugc .u-card { flex-basis: calc(50% - 6px); }
+  .ugc .u-frame::before { inset: 10px; }
+  .ugc .u-frame-meta { left: 20px; right: 20px; bottom: 20px; }
+  .ugc .u-headshot { max-width: 220px; }
   .ugc .u-phase { min-width: 0; text-align: center; width: 100%; }
 }
 

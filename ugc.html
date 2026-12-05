@@ -41,7 +41,7 @@
       <div class="u-hero-copy">
         <p class="u-rec"><span class="u-rec-dot" aria-hidden="true"></span>Ethan White, UGC creator in Boston</p>
         <h1 id="u-title">UGC for apps, AI tools and money brands.</h1>
-        <p class="u-hero-sub">Every video ships with three hooks on one body, so your ad team can test the first three seconds instead of guessing.</p>
+        <p class="u-hero-sub">Every video comes with three different openings on the same footage, so your ad team can test which one keeps people watching past the first three seconds.</p>
         <div class="u-actions">
           <a class="u-btn" data-mailto href="mailto:ethanwhiiite@gmail.com?subject=UGC%20project">Email me for rates</a>
           <a class="u-btn" href="#samples">See the samples</a>
@@ -97,104 +97,22 @@
   <!-- Samples: storyboards until videos exist. Edit SAMPLES in assets/ugc.js. -->
   <section class="u-section" id="samples" aria-labelledby="samples-title">
     <div class="u-wide">
-      <div class="u-head">
-        <h2 id="samples-title">Samples</h2>
-        <p class="u-note">Spec work: scripts and storyboards I wrote for real product types. Hover or focus a frame to see its three hooks.</p>
-      </div>
-      <div class="u-chips" role="group" aria-label="Filter samples by niche" data-filters>
-        <button type="button" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" data-filter="Tech &amp; apps" aria-pressed="false">Tech &amp; apps</button>
-        <button type="button" data-filter="AI tools" aria-pressed="false">AI tools</button>
-        <button type="button" data-filter="Money" aria-pressed="false">Money</button>
-        <button type="button" data-filter="Lifestyle" aria-pressed="false">Lifestyle</button>
-      </div>
-    </div>
-    <div class="u-reel-wrap">
-      <ul class="u-reel" data-reel aria-label="Sample videos"></ul>
-      <div class="u-wide u-reel-nav">
-        <button type="button" class="u-arrow" data-reel-prev aria-label="Scroll samples left">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <button type="button" class="u-arrow" data-reel-next aria-label="Scroll samples right">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Anatomy: scrub through a 30-second ad -->
-  <section class="u-section u-anatomy" aria-labelledby="anatomy-title">
-    <div class="u-wide u-anatomy-grid">
-      <div class="u-anatomy-copy">
-        <h2 id="anatomy-title">How a 30&#8209;second ad is built</h2>
-        <p>Drag through this budgeting-app script. Each beat has one job, and the hook gets three versions.</p>
-        <ol class="u-beats" data-beats></ol>
-      </div>
-      <div class="u-anatomy-stage">
-        <div class="u-phone u-phone-sm">
-          <div class="u-screen u-screen-dark">
-            <div class="u-screen-top" aria-hidden="true"><span class="u-rec-dot"></span><span data-scrub-time>0:00</span></div>
-            <p class="u-caption" data-scrub-caption></p>
-            <p class="u-shot" data-scrub-shot></p>
-          </div>
-        </div>
-        <div class="u-scrubber">
-          <div class="u-track" data-track aria-hidden="true"></div>
-          <input type="range" min="0" max="30" step="0.1" value="1" data-scrub aria-label="Position in the ad, in seconds">
-          <div class="u-scale" aria-hidden="true"><span>0s</span><span>10s</span><span>20s</span><span>30s</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="u-section" aria-labelledby="includes-title">
-    <div class="u-wide u-two">
-      <div>
-        <h2 id="includes-title">What every project includes</h2>
-      </div>
-      <div class="u-includes">
-        <dl class="u-list">
-          <dt>Three hooks</dt><dd>Three openings on the same body, cut as separate files.</dd>
-          <dt>Two versions</dt><dd>One with burned-in captions and one clean, for your own text.</dd>
-          <dt>Two crops</dt><dd>9:16 for TikTok, Reels and Shorts, plus 4:5 for feed.</dd>
-          <dt>Raw clips</dt><dd>B-roll and unedited takes when your editor wants them.</dd>
-          <dt>One revision</dt><dd>Included, against the brief we agree on.</dd>
-          <dt>Turnaround</dt><dd>About 7 days from the product arriving.</dd>
-        </dl>
-        <p class="u-rights">30 days of organic use is included. Paid ads, whitelisting or Spark codes, and exclusivity are quoted per project.</p>
-      </div>
+      <h2 id="samples-title" class="u-center">Samples</h2>
+      <ul class="u-grid" data-reel aria-label="Sample videos"></ul>
     </div>
   </section>
 
   <section class="u-section" aria-labelledby="about-title">
     <div class="u-wide u-two">
-      <div>
+      <div class="u-about-side">
         <h2 id="about-title">Why me</h2>
+        <!-- Headshot placeholder. To add the photo, put it at assets/headshot.jpg and replace this div with:
+             <img class="u-headshot" src="assets/headshot.jpg" alt="Ethan White" width="400" height="500"> -->
+        <div class="u-headshot u-headshot-empty" role="img" aria-label="Headshot coming soon"></div>
       </div>
       <div class="u-about">
-        <p>I have degrees in physics and math, and I'm working on a master's in computer science at Georgia Tech. I spent four years running experiments, so I test a product before I talk about it, and I say the one thing I'd change.</p>
-        <p>That makes my videos read like a friend's honest review, which is the kind people trust. I'm strongest with apps, AI tools, gadgets, and money products, where showing it working is what sells.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="u-section u-contact" aria-labelledby="contact-title">
-    <div class="u-wide u-two">
-      <div>
-        <h2 id="contact-title">Rates on request</h2>
-      </div>
-      <div class="u-contact-body">
-        <p>Send me the product, and I'll reply within a day with a price and a shoot date. It helps to include:</p>
-        <ul class="u-send">
-          <li>A link to the product</li>
-          <li>How many videos, and how long</li>
-          <li>Where they'll run: organic, paid ads, or whitelisting</li>
-          <li>Your deadline</li>
-        </ul>
-        <div class="u-actions">
-          <a class="u-btn u-btn-ink" data-mailto href="mailto:ethanwhiiite@gmail.com?subject=UGC%20project">Email me for rates</a>
-        </div>
-        <p class="u-note">Or write to <a href="mailto:ethanwhiiite@gmail.com">ethanwhiiite@gmail.com</a>.</p>
+        <p>I studied physics and math at Tennessee Tech. Now I'm a Claude Corps Fellow, part of an Anthropic fellowship, building AI tools at Year Up United in Boston. I'm also working on a master's in computer science at Georgia Tech.</p>
+        <p>Apps, AI tools, gadgets and money products are what I know best. I show the product doing its job and say one thing I'd change, like I'm telling a friend about it.</p>
       </div>
     </div>
   </section>

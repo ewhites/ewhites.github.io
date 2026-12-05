@@ -1,11 +1,11 @@
 /* UGC portfolio (ugc.html).
 
-   To add or change a sample, edit SAMPLES. Each one is a 9:16 card.
+   To add or change a sample, edit SAMPLES. Each one is a 9:16 card. The page shows the first 5.
      {
        title:  "Does this power bank hold 10,000 mAh?",
-       format: "Lab test",                 // problem → product, skeptic, unboxing, testimonial, ...
+       format: "Lab test",                 // problem-solution, skeptic, unboxing, testimonial, ...
        length: "35s",
-       niche:  "Tech & apps",              // must match a filter button: "Tech & apps", "AI tools", "Money", "Lifestyle"
+       niche:  "Tech & apps",              // shown under the card
        hooks:  ["Hook A", "Hook B", "Hook C"],
        beats:  [["0–3s", "What happens"], ...],
        src:    "assets/ugc/power-bank.mp4", // optional. Without it the card shows as a storyboard
@@ -31,7 +31,7 @@ var SAMPLES = [
   },
   {
     title: "The tab hoarder fix",
-    format: "Problem → product", length: "24s", niche: "Tech & apps",
+    format: "Problem-solution", length: "24s", niche: "Tech & apps",
     hooks: [
       "I had 87 tabs open. Again.",
       "Your laptop isn't slow. You have 87 tabs open.",
@@ -60,21 +60,6 @@ var SAMPLES = [
     ]
   },
   {
-    title: "Eleven subscriptions, four used",
-    format: "Before / after", length: "25s", niche: "Money",
-    hooks: [
-      "I was paying for 11 subscriptions. I used 4.",
-      "This app found $63 a month I was wasting.",
-      "Check your subscriptions before you scroll past this."
-    ],
-    beats: [
-      ["0–3s", "Hook with the full list on screen"],
-      ["3–12s", "Connect the app (sample data)"],
-      ["12–20s", "The cancel list, one tap each"],
-      ["20–25s", "Monthly total, before and after"]
-    ]
-  },
-  {
     title: "Six weeks with an AI note-taker",
     format: "Testimonial", length: "45s", niche: "AI tools",
     hooks: [
@@ -87,34 +72,6 @@ var SAMPLES = [
       ["3–15s", "Week one: what I expected"],
       ["15–35s", "Week six: what changed, and one real con"],
       ["35–45s", "Who it's for, and who should skip it"]
-    ]
-  },
-  {
-    title: "Lecture to flashcards in 20 seconds",
-    format: "No-face demo", length: "20s", niche: "AI tools",
-    hooks: [
-      "Watch a 50-minute lecture turn into flashcards.",
-      "I didn't make a single one of these flashcards.",
-      "Studying smarter looks like this."
-    ],
-    beats: [
-      ["0–3s", "Hook burned in over the screen recording"],
-      ["3–14s", "Upload, cards appear, captions explain"],
-      ["14–20s", "Quiz myself, app name and link"]
-    ]
-  },
-  {
-    title: "The $30 desk fix",
-    format: "Unboxing", length: "15s", niche: "Tech & apps",
-    hooks: [
-      "My desk had seven cables. Now it has one.",
-      "The $30 thing that fixed my desk.",
-      "Unboxing the least exciting thing I love."
-    ],
-    beats: [
-      ["0–3s", "Box opens, product in hand by second 3"],
-      ["3–10s", "Set up in one take"],
-      ["10–15s", "Desk before and after"]
     ]
   },
   {
@@ -131,20 +88,6 @@ var SAMPLES = [
       ["22–30s", "The one thing I'd keep, and the link"]
     ]
   }
-];
-
-/* The 30-second ad in "How a 30-second ad is built" */
-var BEATS = [
-  { name: "Hook", from: 0, to: 3, job: "Stop the scroll. This part gets three versions.",
-    caption: "I quit every budgeting app by February.", shot: "Face to camera. Thumb over Delete App." },
-  { name: "Problem", from: 3, to: 8, job: "Name a pain the viewer already has.",
-    caption: "Too many categories. I stopped logging by week three.", shot: "Screen recording: a spreadsheet with 40 categories." },
-  { name: "Demo", from: 8, to: 18, job: "Show it working instead of describing it.",
-    caption: "This one sorts my spending itself. I check it once a week.", shot: "Screen recording on sample data: transactions sort themselves." },
-  { name: "Proof", from: 18, to: 25, job: "One honest, specific result.",
-    caption: "It's March. I still open it every Sunday.", shot: "Calendar on March, then the weekly summary." },
-  { name: "CTA", from: 25, to: 30, job: "Tell them what to do next.",
-    caption: "If you're a February quitter too, it's linked below.", shot: "Face to camera, pointing down at the link." }
 ];
 
 (function () {
@@ -275,12 +218,10 @@ var BEATS = [
     showHook(0);
   })();
 
-  /* ---------- Samples reel ---------- */
+  /* ---------- Samples (up to 5, in a centered row) ---------- */
   (function reel() {
     var list = document.querySelector("[data-reel]");
     if (!list) return;
-    var prev = document.querySelector("[data-reel-prev]");
-    var next = document.querySelector("[data-reel-next]");
     var lightbox = document.querySelector("[data-lightbox]");
     var lbVideo = document.querySelector("[data-lightbox-video]");
 
@@ -363,7 +304,7 @@ var BEATS = [
       return frame;
     }
 
-    SAMPLES.forEach(function (s) {
+    SAMPLES.slice(0, 5).forEach(function (s) {
       var li = el("li", "u-card");
       li.dataset.niche = s.niche;
       li.appendChild(s.src ? videoFrame(s) : storyboard(s));
@@ -379,85 +320,5 @@ var BEATS = [
       li.appendChild(beats);
       list.appendChild(li);
     });
-
-    function updateArrows() {
-      var max = list.scrollWidth - list.clientWidth - 2;
-      prev.disabled = list.scrollLeft <= 2;
-      next.disabled = list.scrollLeft >= max;
-    }
-    function step(dir) {
-      var card = list.querySelector(".u-card:not([hidden])");
-      var w = card ? card.getBoundingClientRect().width + 22 : 260;
-      list.scrollBy({ left: dir * w * 2, behavior: reduceMotion ? "auto" : "smooth" });
-    }
-    prev.addEventListener("click", function () { step(-1); });
-    next.addEventListener("click", function () { step(1); });
-    list.addEventListener("scroll", updateArrows, { passive: true });
-    window.addEventListener("resize", updateArrows);
-    updateArrows();
-
-    var chips = document.querySelectorAll("[data-filter]");
-    chips.forEach(function (chip) {
-      chip.addEventListener("click", function () {
-        var f = chip.dataset.filter;
-        chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c === chip)); });
-        list.querySelectorAll(".u-card").forEach(function (card) {
-          card.hidden = !(f === "all" || card.dataset.niche === f);
-        });
-        list.scrollLeft = 0;
-        updateArrows();
-      });
-    });
-  })();
-
-  /* ---------- Anatomy scrubber ---------- */
-  (function anatomy() {
-    var range = document.querySelector("[data-scrub]");
-    if (!range) return;
-    var track = document.querySelector("[data-track]");
-    var beatList = document.querySelector("[data-beats]");
-    var caption = document.querySelector("[data-scrub-caption]");
-    var shot = document.querySelector("[data-scrub-shot]");
-    var time = document.querySelector("[data-scrub-time]");
-    var total = BEATS[BEATS.length - 1].to;
-    var shown = -1;
-    var segs = [], btns = [];
-
-    BEATS.forEach(function (b, i) {
-      var seg = el("span", "", b.name);
-      seg.style.flex = String(b.to - b.from);
-      track.appendChild(seg);
-      segs.push(seg);
-
-      var li = el("li");
-      var btn = el("button");
-      btn.type = "button";
-      btn.appendChild(el("span", "t", b.from + "–" + b.to + "s"));
-      btn.appendChild(el("span", "n", b.name));
-      btn.appendChild(el("span", "j", b.job));
-      btn.addEventListener("click", function () { range.value = String(b.from + 0.5); update(); });
-      li.appendChild(btn);
-      beatList.appendChild(li);
-      btns.push(btn);
-    });
-
-    function beatAt(t) {
-      for (var i = 0; i < BEATS.length; i++) if (t < BEATS[i].to) return i;
-      return BEATS.length - 1;
-    }
-    function update() {
-      var t = Math.min(total, Math.max(0, Number(range.value)));
-      var i = beatAt(t);
-      time.textContent = fmtTime(t);
-      range.setAttribute("aria-valuetext", fmtTime(t) + ", " + BEATS[i].name);
-      if (i === shown) return;
-      shown = i;
-      setCaption(caption, BEATS[i].caption);
-      shot.textContent = BEATS[i].shot;
-      segs.forEach(function (s, j) { s.classList.toggle("on", j === i); });
-      btns.forEach(function (b, j) { b.setAttribute("aria-current", String(j === i)); });
-    }
-    range.addEventListener("input", update);
-    update();
   })();
 })();

@@ -10,8 +10,8 @@ body.ugc {
   --u-font: "Archivo", "Instrument Sans", system-ui, sans-serif;
 }
 body.ugc main { padding: 0; font-family: var(--u-font); }
-/* Line the site header and footer up with this page's wider column */
-body.ugc .site-header .wrap, body.ugc .site-footer .wrap { max-width: 1112px; }
+/* Line the footer up with this page's wider column */
+body.ugc .site-footer .wrap { max-width: 1112px; }
 body.ugc main a:hover { color: inherit; }
 
 .ugc .u-wide {

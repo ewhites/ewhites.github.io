@@ -1,0 +1,251 @@
+/* UGC portfolio (ugc.html) only. Everything is scoped under body.ugc.
+   Look: filming itself. A green-screen hero, phone frames, burned-in captions.
+   One typeface, Archivo; its width axis does the work (expanded for headlines and captions). */
+body.ugc {
+  --chroma: #00B140;   /* green-screen green: hero field and the hook timer */
+  --ink: #000000;      /* phone bezel, caption stroke, text */
+  --paper: #ffffff;
+  --rec: #FF3B30;      /* the recording dot, nowhere else */
+  --soft: #eef1ee;     /* quiet fill for tracks and frames */
+  --u-font: "Archivo", "Instrument Sans", system-ui, sans-serif;
+}
+body.ugc main { padding: 0; font-family: var(--u-font); }
+/* Line the site header and footer up with this page's wider column */
+body.ugc .site-header .wrap, body.ugc .site-footer .wrap { max-width: 1112px; }
+body.ugc main a:hover { color: inherit; }
+
+.ugc .u-wide {
+  max-width: 1120px; margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+.ugc h1, .ugc h2 { font-family: var(--u-font); font-stretch: 125%; font-weight: 800; letter-spacing: -0.02em; }
+.ugc h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); line-height: 1.02; }
+.ugc .u-note { color: var(--muted); font-size: 0.95rem; max-width: 60ch; }
+
+/* ---------- Buttons (every button in a group shares one background) ---------- */
+.ugc .u-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.ugc .u-btn {
+  display: inline-flex; align-items: center; min-height: 46px; padding: 10px 20px;
+  border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); color: var(--ink);
+  font: 700 1rem/1.1 var(--u-font); font-stretch: 112%; text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.ugc .u-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 0 var(--ink); color: var(--ink); }
+.ugc .u-btn:active { transform: none; box-shadow: none; }
+.ugc .u-btn-ink { background: var(--ink); color: var(--paper); } /* used only where the button stands alone */
+.ugc .u-btn-ink:hover { color: var(--paper); box-shadow: 0 4px 0 var(--chroma); }
+.ugc :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.ugc .u-hero :focus-visible { outline-color: var(--paper); box-shadow: 0 0 0 6px var(--ink); }
+
+/* ---------- Hero ---------- */
+.ugc .u-hero { background: var(--chroma); color: var(--ink); padding-block: clamp(40px, 7vw, 84px); overflow: hidden; }
+.ugc .u-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px 64px; align-items: center; }
+.ugc .u-hero-copy { display: flex; flex-direction: column; gap: 22px; }
+.ugc .u-rec { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.98rem; }
+.ugc .u-rec-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--rec); flex: none; animation: rec 1.4s steps(2, jump-none) infinite; }
+@keyframes rec { 50% { opacity: 0.2; } }
+.ugc h1 { font-size: clamp(2.6rem, 7vw, 5.4rem); line-height: 0.92; font-weight: 900; max-width: 11ch; text-wrap: balance; }
+.ugc .u-hero-sub { font-size: clamp(1.08rem, 1.8vw, 1.3rem); line-height: 1.45; max-width: 36ch; font-weight: 500; }
+
+/* ---------- Phone ---------- */
+.ugc .u-phone {
+  width: 270px; padding: 10px; border-radius: 42px; background: var(--ink);
+  box-shadow: 0 0 0 2px rgba(255,255,255,.18) inset;
+}
+.ugc .u-screen { position: relative; aspect-ratio: 9 / 16; border-radius: 32px; overflow: hidden; background: #d9dde3; }
+.ugc .u-scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ugc .u-screen-top {
+  position: absolute; top: 14px; left: 16px; right: 16px; display: flex; align-items: center; gap: 7px;
+  font: 700 0.78rem/1 var(--u-font); color: var(--paper); font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 3px rgba(0,0,0,.6);
+}
+.ugc .u-screen-top .u-rec-dot { width: 8px; height: 8px; }
+
+/* Burned-in caption: white, heavy, expanded, black outline (text-shadow ring works on every browser) */
+.ugc .u-caption {
+  position: absolute; left: 14px; right: 14px; top: 12%; margin: 0;
+  text-align: center; color: var(--paper);
+  font: 850 1.42rem/1.12 var(--u-font); font-stretch: 118%; letter-spacing: -0.01em;
+  text-wrap: balance;
+  text-shadow:
+    2px 0 0 #000, -2px 0 0 #000, 0 2px 0 #000, 0 -2px 0 #000,
+    1.5px 1.5px 0 #000, -1.5px 1.5px 0 #000, 1.5px -1.5px 0 #000, -1.5px -1.5px 0 #000,
+    0 4px 0 #000;
+}
+.ugc .u-caption .w { display: inline-block; animation: pop .22s cubic-bezier(.3,1.6,.5,1) both; animation-delay: var(--d, 0s); }
+.ugc .u-caption .hl { color: #7dffa9; }
+@keyframes pop { from { opacity: 0; transform: translateY(6px) scale(.7); } to { opacity: 1; transform: none; } }
+
+/* 3-second hook timer */
+.ugc .u-ring { position: absolute; right: 14px; bottom: 16px; width: 52px; height: 52px; transition: opacity .25s ease; }
+.ugc .u-ring circle { fill: none; stroke-width: 4; }
+.ugc .u-ring-track { stroke: rgba(0,0,0,.45); fill: rgba(0,0,0,.45) !important; }
+.ugc .u-ring-fill { stroke: var(--chroma); stroke-linecap: round; transform: rotate(-90deg); transform-origin: center; stroke-dasharray: 119.4; stroke-dashoffset: 0; }
+.ugc .u-ring-fill.run { animation: ring 3s linear forwards; }
+@keyframes ring { to { stroke-dashoffset: 119.4; } }
+.ugc .u-ring text { fill: var(--paper); font: 800 15px var(--u-font); }
+.ugc .u-hook-demo.is-body .u-ring { opacity: 0; }
+
+.ugc .u-hook-demo { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.ugc .u-hook-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 12px; }
+.ugc .u-phase { font-weight: 700; font-stretch: 112%; min-width: 8.5em; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Segmented A/B/C and filter chips: same background at rest; only the selected one is marked */
+.ugc .u-seg { display: inline-flex; gap: 6px; }
+.ugc .u-seg button, .ugc .u-pause, .ugc .u-chips button {
+  font: 700 0.95rem/1 var(--u-font); color: var(--ink); background: var(--paper);
+  border: 2px solid var(--ink); border-radius: 999px; cursor: pointer;
+  transition: background-color .15s ease, color .15s ease;
+}
+.ugc .u-seg button { width: 40px; height: 40px; }
+.ugc .u-pause { height: 40px; padding: 0 14px; }
+.ugc .u-seg button[aria-pressed="true"], .ugc .u-chips button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+/* ---------- Sections ---------- */
+.ugc .u-section { padding-block: clamp(56px, 8vw, 96px) 0; }
+.ugc .u-section:last-of-type { padding-bottom: clamp(64px, 9vw, 110px); }
+.ugc .u-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 32px; margin-bottom: 22px; }
+.ugc .u-two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 48px; align-items: start; }
+
+/* ---------- Samples reel ---------- */
+.ugc .u-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ugc .u-chips button { padding: 9px 16px; }
+.ugc .u-reel-wrap { margin-top: 28px; }
+.ugc .u-reel {
+  list-style: none; margin: 0; padding: 4px max(20px, calc((100vw - 1120px) / 2 + 20px)) 20px;
+  display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory;
+  scroll-padding-inline: max(20px, calc((100vw - 1120px) / 2 + 20px));
+  scrollbar-width: thin;
+}
+.ugc .u-card { flex: 0 0 236px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px; }
+.ugc .u-card[hidden] { display: none; }
+.ugc .u-frame {
+  position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; padding: 0;
+  border: 0; border-radius: 22px; overflow: hidden; background: var(--ink); color: var(--paper);
+  cursor: default; text-align: left; font: inherit;
+}
+.ugc button.u-frame[data-play] { cursor: pointer; }
+.ugc .u-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Viewfinder corners on storyboard frames */
+.ugc .u-frame::before {
+  content: ""; position: absolute; inset: 14px; pointer-events: none;
+  --c: var(--chroma);
+  background:
+    linear-gradient(var(--c), var(--c)) left top / 18px 2px, linear-gradient(var(--c), var(--c)) left top / 2px 18px,
+    linear-gradient(var(--c), var(--c)) right top / 18px 2px, linear-gradient(var(--c), var(--c)) right top / 2px 18px,
+    linear-gradient(var(--c), var(--c)) left bottom / 18px 2px, linear-gradient(var(--c), var(--c)) left bottom / 2px 18px,
+    linear-gradient(var(--c), var(--c)) right bottom / 18px 2px, linear-gradient(var(--c), var(--c)) right bottom / 2px 18px;
+  background-repeat: no-repeat;
+}
+.ugc .u-frame.has-video::before { display: none; }
+.ugc .u-frame .u-caption { top: 30%; font-size: 1.22rem; }
+.ugc .u-frame-meta {
+  position: absolute; left: 22px; right: 22px; bottom: 22px; display: flex; justify-content: space-between; gap: 8px;
+  font: 600 0.78rem/1.2 var(--u-font); color: rgba(255,255,255,.78);
+}
+.ugc .u-hookdots { position: absolute; top: 24px; left: 0; right: 0; display: flex; justify-content: center; gap: 5px; }
+.ugc .u-hookdots i { width: 18px; height: 3px; border-radius: 2px; background: rgba(255,255,255,.3); transition: background-color .2s ease; }
+.ugc .u-hookdots i.on { background: var(--paper); }
+.ugc .u-badge {
+  position: absolute; top: 40px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+  padding: 5px 10px; border-radius: 999px; background: var(--chroma); color: var(--ink);
+  font: 800 0.75rem/1 var(--u-font); font-stretch: 112%;
+}
+.ugc .u-card h3 { font: 750 1.06rem/1.2 var(--u-font); font-stretch: 108%; letter-spacing: -0.01em; }
+.ugc .u-card-meta { color: var(--muted); font-size: 0.88rem; }
+.ugc .u-card-beats { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 0.88rem; line-height: 1.4; }
+.ugc .u-card-beats b { font-weight: 700; font-variant-numeric: tabular-nums; margin-right: 6px; }
+.ugc .u-reel-nav { display: flex; justify-content: flex-end; gap: 8px; }
+.ugc .u-arrow {
+  width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--ink); background: var(--paper); color: var(--ink);
+  display: grid; place-items: center; cursor: pointer;
+}
+.ugc .u-arrow:disabled { opacity: 0.3; cursor: default; }
+
+/* ---------- Anatomy ---------- */
+.ugc .u-anatomy-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 64px; align-items: center; }
+.ugc .u-anatomy-copy { display: flex; flex-direction: column; gap: 16px; }
+.ugc .u-anatomy-copy > p { color: var(--muted); max-width: 46ch; }
+.ugc .u-beats { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; border-top: 2px solid var(--ink); }
+.ugc .u-beats li { border-bottom: 1px solid var(--line); }
+.ugc .u-beats button {
+  width: 100%; display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: 2px 14px; align-items: baseline;
+  padding: 12px 8px; border: 0; background: none; text-align: left; cursor: pointer; font: inherit; color: var(--muted);
+  transition: color .15s ease, background-color .15s ease;
+}
+.ugc .u-beats .t { font-weight: 600; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.ugc .u-beats .n { font-weight: 800; font-stretch: 115%; color: var(--ink); }
+.ugc .u-beats .j { grid-column: 2; font-size: 0.93rem; }
+.ugc .u-beats button[aria-current="true"] { background: var(--soft); color: var(--ink); box-shadow: inset 4px 0 0 var(--chroma); }
+.ugc .u-anatomy-stage { display: flex; flex-direction: column; align-items: center; gap: 26px; }
+.ugc .u-phone-sm { width: 232px; }
+.ugc .u-screen-dark { background: #23292e; }
+.ugc .u-screen-dark .u-caption { top: 26%; font-size: 1.22rem; }
+.ugc .u-shot {
+  position: absolute; left: 16px; right: 16px; bottom: 18px; margin: 0; padding: 10px 12px; border-radius: 12px;
+  background: rgba(255,255,255,.1); color: rgba(255,255,255,.85); font-size: 0.82rem; line-height: 1.35;
+}
+.ugc .u-scrubber { width: 100%; max-width: 440px; position: relative; }
+.ugc .u-track { display: flex; height: 34px; border-radius: 8px; overflow: hidden; gap: 2px; }
+.ugc .u-track span {
+  display: flex; align-items: center; padding-left: 8px; overflow: hidden; white-space: nowrap;
+  font: 700 0.72rem/1 var(--u-font); background: var(--soft); color: var(--muted); transition: background-color .15s ease, color .15s ease;
+}
+.ugc .u-track span.on { background: var(--chroma); color: var(--ink); }
+.ugc .u-scrubber input[type="range"] {
+  position: absolute; left: 0; right: 0; top: 0; height: 34px; width: 100%; margin: 0;
+  -webkit-appearance: none; appearance: none; background: transparent; cursor: ew-resize;
+}
+.ugc .u-scrubber input::-webkit-slider-runnable-track { height: 34px; background: transparent; }
+.ugc .u-scrubber input::-moz-range-track { height: 34px; background: transparent; }
+.ugc .u-scrubber input::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 6px; height: 46px; margin-top: -6px; border-radius: 3px; background: var(--ink); border: 0;
+  box-shadow: 0 0 0 3px var(--paper);
+}
+.ugc .u-scrubber input::-moz-range-thumb { width: 6px; height: 46px; border-radius: 3px; background: var(--ink); border: 0; box-shadow: 0 0 0 3px var(--paper); }
+.ugc .u-scrubber input:focus-visible { outline: 3px solid var(--ink); outline-offset: 6px; border-radius: 8px; }
+.ugc .u-scale { display: flex; justify-content: space-between; margin-top: 10px; font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ---------- Includes, about, contact ---------- */
+.ugc .u-list { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); border-top: 2px solid var(--ink); }
+.ugc .u-list dt, .ugc .u-list dd { margin: 0; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.ugc .u-list dt { font-weight: 800; font-stretch: 112%; padding-right: 28px; }
+.ugc .u-list dd { color: var(--muted); }
+.ugc .u-rights { margin-top: 18px; font-size: 0.97rem; padding-left: 14px; border-left: 4px solid var(--chroma); }
+.ugc .u-about { display: flex; flex-direction: column; gap: 16px; font-size: 1.12rem; line-height: 1.6; max-width: 58ch; }
+.ugc .u-contact-body { display: flex; flex-direction: column; gap: 18px; max-width: 58ch; }
+.ugc .u-send { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; }
+.ugc .u-send li::marker { color: var(--chroma); }
+
+/* ---------- Lightbox ---------- */
+.ugc .u-lightbox { padding: 0; border: 0; background: transparent; max-width: min(420px, 92vw); overflow: visible; }
+.ugc .u-lightbox::backdrop { background: rgba(0,0,0,.82); }
+.ugc .u-lightbox video { display: block; width: 100%; max-height: 86vh; border-radius: 22px; background: #000; }
+.ugc .u-close {
+  position: absolute; top: -52px; right: 0; width: 44px; height: 44px; border-radius: 50%;
+  border: 0; background: var(--paper); color: var(--ink); display: grid; place-items: center; cursor: pointer;
+}
+.ugc .u-lightbox[open] { animation: lb .25s cubic-bezier(.2,.9,.3,1); }
+@keyframes lb { from { opacity: 0; transform: scale(.94); } }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 860px) {
+  .ugc .u-hero-grid, .ugc .u-anatomy-grid, .ugc .u-two { grid-template-columns: minmax(0, 1fr); }
+  .ugc .u-hook-demo { justify-self: center; }
+  .ugc .u-anatomy-stage { order: -1; }
+}
+@media (max-width: 420px) {
+  .ugc .u-phone { width: 248px; }
+  .ugc .u-phone-sm { width: 216px; }
+  .ugc .u-card { flex-basis: 212px; }
+  .ugc .u-list { grid-template-columns: minmax(0, 1fr); }
+  .ugc .u-list dt { padding-bottom: 0; border-bottom: 0; }
+  .ugc .u-phase { min-width: 0; text-align: center; width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ugc .u-rec-dot, .ugc .u-caption .w, .ugc .u-lightbox[open] { animation: none !important; }
+  .ugc .u-ring { display: none; } /* no countdown when hooks don't auto-play */
+  .ugc .u-btn, .ugc .u-hookdots i { transition: none; }
+}

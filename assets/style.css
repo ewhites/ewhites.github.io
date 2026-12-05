@@ -95,6 +95,9 @@ main { padding-block: 48px 64px; }
 }
 .site-footer .wrap { align-items: center; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px; }
+/* Small "UGC" link next to the copyright on the home page (the UGC page isn't in the nav) */
+.ugc-link { margin-left: 10px; color: var(--muted); font-size: 0.8rem; text-decoration: none; }
+.ugc-link:hover { color: var(--fg); text-decoration: underline; }
 .icon-link { display: block; border-radius: 6px; line-height: 0; transition: transform .15s ease, opacity .15s ease; }
 .icon-link img { width: 28px; height: 28px; display: block; }
 .icon-link:hover { transform: translateY(-2px); opacity: 0.85; }

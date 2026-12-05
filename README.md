@@ -16,7 +16,7 @@ Plain HTML/CSS/JS. No build step, no frameworks.
 - `assets/logos/` — Organization logos on the Resume page
 - `assets/icons/` — Email, LinkedIn, and GitHub icons in the footer
 - `ethan-white-resume.pdf` — Linked from the Download PDF button
-- `ugc.html` — UGC portfolio. Hidden: not in the nav, not in the sitemap, marked `noindex`. The only link to it is the small "UGC" next to the copyright in the home-page footer. Share the URL with brands directly. For the headshot, add `assets/headshot.jpg` and swap the placeholder (instructions in a comment in `ugc.html`)
+- `ugc.html` — UGC portfolio. Hidden: not in the nav, not in the sitemap, marked `noindex`. The only link to it is the small "UGC" next to the copyright in the home-page footer. Share the URL with brands directly. The photo in "Why me" is `assets/headshot.jpg` (800x1000, 4:5); replace that file to change it
 - `assets/ugc.css`, `assets/ugc.js` — Styles and scripts for the UGC page. To add a sample or swap a storyboard for a real video, edit `SAMPLES` at the top of `assets/ugc.js` (the page shows the first 5) and put the `.mp4` (and an optional poster `.jpg`) in `assets/ugc/`
 - `404.html` — "Page not found" page with the honeycomb game. Cloudflare Pages serves it for any missing URL, so it uses `/`-rooted links
 - `favicon.svg`, `favicon-32.png`, `favicon.ico`, `apple-touch-icon.png` — Polyhex browser-tab and home-screen icons

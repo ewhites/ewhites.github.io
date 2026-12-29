@@ -6,7 +6,15 @@
     <atom:link href="https://ethan.guru/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Physics, projects, and plain-language write-ups of new papers.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 21 Oct 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Why bathroom sizes are sexist</title>
+      <link>https://ethan.guru/posts/why-bathroom-sizes-are-sexist.html</link>
+      <guid isPermaLink="true">https://ethan.guru/posts/why-bathroom-sizes-are-sexist.html</guid>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Projects</category>
+      <description>Splitting bathroom space 50/50 sounds fair. I built a simulation to see what it does to the lines, and what split would actually be fair.</description>
+    </item>
     <item>
       <title>How to learn physics</title>
       <link>https://ethan.guru/posts/how-to-learn-physics.html</link>

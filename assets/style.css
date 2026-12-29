@@ -332,3 +332,29 @@ img.cover.card-art { aspect-ratio: 1.586 / 1; }
 .rss-link { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); text-decoration: none; }
 .rss-link svg { color: #F2B33D; }
 .rss-link:hover { color: var(--fg); text-decoration: underline; }
+
+/* ---------- Bathroom simulation (posts/why-bathroom-sizes-are-sexist.html) ---------- */
+/* Wider than the reading column on big screens so the floor plan can lie on its side. */
+.bathsim { margin: 8px 0; font-family: var(--font-ui); font-size: 1.0625rem; line-height: 1.4; }
+@media (min-width: 800px) { .bathsim { position: relative; left: 50%; width: min(1068px, calc(100vw - 64px)); transform: translateX(-50%); } }
+.bathsim [hidden] { display: none !important; }
+.bathsim canvas { display: block; width: 100%; }
+.bathsim fieldset { border: 0; margin: 0 0 16px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; }
+.bathsim legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.bathsim label { display: block; text-align: center; }
+.bathsim fieldset label, .bathsim .bs-any { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.bathsim input { accent-color: var(--fg); margin: 0; }
+.bathsim input[type="range"] { display: block; width: 100%; height: 44px; }
+.bathsim input[type="radio"], .bathsim input[type="checkbox"] { width: 20px; height: 20px; }
+.bs-waits { display: flex; justify-content: space-between; gap: 16px; margin: 8px 0 20px; }
+.bs-waits div:last-child { text-align: right; }
+.bs-waits b { display: block; font-size: 1.75rem; line-height: 1.2; }
+@media (max-width: 600px) { .bs-waits b { font-size: 1.35rem; } }
+.bathsim .btn { display: flex; margin: 12px auto; }
+.bathsim p { text-align: center; font-size: 0.92rem; color: var(--muted); }
+.bathsim details { max-width: 688px; margin: 8px auto 0; font-size: 0.95rem; }
+.bathsim summary { padding: 10px 0; text-align: center; cursor: pointer; }
+.bathsim th, .bathsim td { white-space: normal; vertical-align: top; padding: 8px; }
+.bathsim details p { text-align: left; margin-top: 12px; }
+.bath-video { margin: 0; }
+.bath-video video { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--radius); }

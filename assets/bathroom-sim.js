@@ -6,6 +6,8 @@ const VIEW={large:{best:62,to:65,seed:212,at:200,who:'350-person event'},medium:
 // Average waits in seconds [women, men] over at least 1,200 random crowds, worked out ahead of time so the slider is instant.
 // large and medium: one pair per percent, starting at 40. small: separate rooms, then shared. Rerun BathroomModel.many() if the model changes.
 const WAITS={large:[[683,25],[683,25],[510,25],[510,42],[510,42],[511,42],[511,42],[391,42],[391,51],[391,51],[391,51],[391,51],[303,79],[303,79],[303,79],[303,79],[303,126],[235,125],[235,125],[235,125],[235,125],[235,203],[182,202],[182,202],[182,201],[182,201],[182,358],[140,357],[140,357],[140,356],[140,516]],medium:[[958,8],[284,8],[285,35],[285,35],[286,35],[286,35],[287,35],[287,35],[287,35],[288,35],[88,35],[88,63],[88,63],[88,63],[89,63],[89,63],[89,63],[89,62],[89,62],[27,62],[27,674],[27,674],[28,673],[28,672],[28,671],[28,671],[28,670],[28,669],[9,668]],small:[[213,127],[96,97]]};
+// Women make 54.6% of the visits in an evenly mixed crowd (they go a little more often), so the average for everyone leans their way.
+const WOMEN=.546;
 let size='large',z=S.SIZES.large;const kept={large:50,medium:59};
 // Restroom symbols on a 24 x 52 grid, legs drawn separately so they can step.
 const BODY={w:new Path2D('M12 0a5 5 0 1 0 .01 0zM8.5 11.5h7q2 0 2.6 2L22.5 28l-2.8 1L16.2 18.5 20 36H4L7.8 18.5 4.3 29 1.5 28 5.9 13.5q.6-2 2.6-2z'),m:new Path2D('M12 0a5 5 0 1 0 .01 0zM7 11.5h10q4 0 4 4V31h-3V17h-1v18H7V17H6v14H3V15.5q0-4 4-4z')};
@@ -89,7 +91,7 @@ function draw(dt){
  snap=false}
 const opt=()=>({size,share:share(),shared:$('any').checked});
 function update(){const o=opt(),V=VIEW[size];sim=S.run(o,V.seed);end=Math.max(...sim.all.map(c=>c.out))+15;snap=true;const m=WAITS[size][size==='small'?+o.shared:$('split').value-40],rooms=sim.rooms;
- $('kW').textContent=mmss(m[0]);$('kM').textContent=mmss(m[1]);
+ $('kW').textContent=mmss(m[0]);$('kM').textContent=mmss(m[1]);$('kA').textContent=mmss(WOMEN*m[0]+(1-WOMEN)*m[1]);
  const num=(n,s)=>n+' '+s+(n===1?'':'s'),list=rm=>{const u=rm.fx.filter(f=>f.type==='u').length;return num(rm.fx.length-u,'stall')+(u?', '+num(u,'urinal'):'')};
  $('fW').textContent=size!=='small'?list(rooms[0]):o.shared?'either room':'one room';$('fM').textContent=size!=='small'?list(rooms[1]):o.shared?'either room':'one room';draw(0)}
 function pick(s){size=s;z=S.SIZES[s];const small=s==='small';$('splitBox').hidden=small;$('anyBox').hidden=!small;

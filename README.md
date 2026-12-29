@@ -14,7 +14,7 @@ Plain HTML/CSS/JS. No build step, no frameworks.
 - `assets/og-image.png` — Link preview card (shows when the site is shared on LinkedIn, Slack, iMessage)
 - `assets/covers/` — Textbook covers for the physics post
 - `assets/logos/` — Organization logos on the Resume page
-- `assets/icons/` — Email, LinkedIn, and GitHub icons in the footer
+- `assets/icons/` — Older footer icons. The footers now use inline line icons (from Lucide) that take the text color
 - `ethan-white-resume.pdf` — Linked from the Download PDF button
 - `ugc.html` — UGC portfolio. Hidden: not in the nav, not in the sitemap, marked `noindex`. The only link to it is the small "UGC" next to the copyright in the home-page footer. Share the URL with brands directly. The photo in "Why me" is `assets/headshot.jpg` (800x1000, 4:5); replace that file to change it
 - `assets/ugc.css`, `assets/ugc.js` — Styles and scripts for the UGC page. To add a sample or swap a storyboard for a real video, edit `SAMPLES` at the top of `assets/ugc.js` (the page shows the first 5) and put the `.mp4` (and an optional poster `.jpg`) in `assets/ugc/`

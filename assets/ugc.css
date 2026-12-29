@@ -28,10 +28,10 @@ body.ugc main a:hover { color: inherit; }
   display: inline-flex; align-items: center; min-height: 46px; padding: 10px 20px;
   border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); color: var(--ink);
   font: 700 1rem/1.1 var(--u-font); font-stretch: 112%; text-decoration: none;
-  transition: transform .15s ease, box-shadow .15s ease;
+  transition: background-color .15s ease, transform .15s ease;
 }
-.ugc .u-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 0 var(--ink); color: var(--ink); }
-.ugc .u-btn:active { transform: none; box-shadow: none; }
+.ugc .u-btn:hover { background: var(--soft); color: var(--ink); }
+.ugc .u-btn:active { transform: scale(.98); }
 .ugc :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .ugc .u-hero :focus-visible { outline-color: var(--paper); box-shadow: 0 0 0 6px var(--ink); }
 
@@ -40,7 +40,8 @@ body.ugc main a:hover { color: inherit; }
 .ugc .u-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px 64px; align-items: center; }
 .ugc .u-hero-copy { display: flex; flex-direction: column; gap: 22px; }
 .ugc .u-rec { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.98rem; }
-.ugc .u-rec-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--rec); flex: none; animation: rec 1.4s steps(2, jump-none) infinite; }
+.ugc .u-rec-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--rec); flex: none; }
+.ugc .u-screen-top .u-rec-dot { animation: rec 1.4s steps(2, jump-none) infinite; }  /* blinks only on the phone, where the demo is running */
 @keyframes rec { 50% { opacity: 0.2; } }
 .ugc h1 { font-size: clamp(2.6rem, 7vw, 5.4rem); line-height: 0.92; font-weight: 900; max-width: 11ch; text-wrap: balance; }
 
@@ -69,9 +70,9 @@ body.ugc main a:hover { color: inherit; }
     1.5px 1.5px 0 #000, -1.5px 1.5px 0 #000, 1.5px -1.5px 0 #000, -1.5px -1.5px 0 #000,
     0 4px 0 #000;
 }
-.ugc .u-caption .w { display: inline-block; animation: pop .22s cubic-bezier(.3,1.6,.5,1) both; animation-delay: var(--d, 0s); }
+.ugc .u-caption .w { display: inline-block; animation: pop .22s cubic-bezier(.22,1,.36,1) both; animation-delay: var(--d, 0s); }
 .ugc .u-caption .hl { color: #7dffa9; }
-@keyframes pop { from { opacity: 0; transform: translateY(6px) scale(.7); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 /* 3-second hook timer */
 .ugc .u-ring { position: absolute; right: 14px; bottom: 16px; width: 52px; height: 52px; transition: opacity .25s ease; }
@@ -178,7 +179,7 @@ body.ugc main a:hover { color: inherit; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ugc .u-rec-dot, .ugc .u-caption .w, .ugc .u-lightbox[open] { animation: none !important; }
+  .ugc .u-screen-top .u-rec-dot, .ugc .u-caption .w, .ugc .u-lightbox[open] { animation: none !important; }
   .ugc .u-ring { display: none; } /* no countdown when hooks don't auto-play */
   .ugc .u-btn, .ugc .u-hookdots i { transition: none; }
 }

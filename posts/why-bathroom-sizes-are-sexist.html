@@ -8,11 +8,11 @@
 <link rel="alternate" type="application/rss+xml" title="Ethan White" href="/feed.xml">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Why bathroom sizes are sexist · Ethan White</title>
-<meta name="description" content="Splitting bathroom space 50/50 sounds fair. I built a simulation to see what it does to the lines, and what split would actually be fair.">
+<meta name="description" content="Splitting bathroom space 50/50 sounds fair. I built a simulation to see what it does to the lines.">
 <!-- Link preview (shows when the post is shared) -->
 <meta property="og:type" content="article">
 <meta property="og:title" content="Why bathroom sizes are sexist">
-<meta property="og:description" content="Splitting bathroom space 50/50 sounds fair. I built a simulation to see what it does to the lines, and what split would actually be fair.">
+<meta property="og:description" content="Splitting bathroom space 50/50 sounds fair. I built a simulation to see what it does to the lines.">
 <meta property="og:url" content="https://ethan.guru/posts/why-bathroom-sizes-are-sexist.html">
 <link rel="canonical" href="https://ethan.guru/posts/why-bathroom-sizes-are-sexist.html">
 <meta property="og:image" content="https://ethan.guru/assets/og-image.png">
@@ -41,27 +41,16 @@
       <div class="post-meta">
         <span class="tag" data-tag="project">Projects</span>
         <time datetime="2026-12-29">Dec 29, 2026</time>
-        <span>4 min read</span>
+        <span>2 min read</span>
       </div>
       <h1>Why bathroom sizes are sexist</h1>
-      <p class="lede">Splitting bathroom space 50/50 sounds fair. I built a simulation to see what it does to the lines, and what split would actually be fair.</p>
+      <p class="lede">Splitting bathroom space 50/50 sounds fair. I built a simulation to see what it does to the lines.</p>
     </div>
 
     <div class="prose" style="margin-top:40px">
-      <p>I got interested in this because of <i>Invisible Women</i> by Caroline Criado Perez. The book points out that giving men and women the same amount of bathroom space looks equal, but it isn't. I wanted to see how big the difference really is, so I built a simulation.</p>
+      <p>In <i>Invisible Women</i>, Caroline Criado Perez points out that giving men and women the same amount of bathroom space isn't really equal. I wanted to see how much it matters, so I simulated 350 people at an event.</p>
+      <p>With a 50/50 split, women wait about 6 and a half minutes and men wait about 50 seconds. Drag the slider to 62% and both sides wait a little over 3 minutes.</p>
 
-      <h2>50/50 vs 62/38</h2>
-      <p>Here are the same 350 people using the same total space. The only thing that changes is where the wall goes.</p>
-      <figure class="bath-video">
-        <video controls muted playsinline preload="metadata" width="1080" height="1350" poster="../assets/bathrooms/50-50-vs-62-38.jpg" aria-label="Two restroom floor plans side by side. At 50/50 the women's line stays long. At 62/38 the women's and men's lines are about even.">
-          <source src="../assets/bathrooms/50-50-vs-62-38.mp4" type="video/mp4">
-        </video>
-      </figure>
-      <p>With a 50/50 split, women wait about 6 and a half minutes on average. Men wait about 50 seconds.</p>
-      <p>With 62% of the space for women, both sides wait a little over 3 minutes. Men do wait longer than before. But the average wait for everyone drops by about a fifth.</p>
-
-      <h2>Try it yourself</h2>
-      <p>Move the slider to change the split. You can also switch to a small restaurant or a café.</p>
       <section class="bathsim" aria-label="Bathroom simulation">
         <fieldset><legend>Restroom size</legend>
           <label><input type="radio" name="bs-size" value="large" checked>Large venue</label>
@@ -102,61 +91,49 @@
           <p>The seconds get added to a basic visit, except a bowel movement, which replaces it. The size of the crowd and how fast people show up are my own assumptions.</p>
         </details>
       </section>
-      <p>The wait only changes when a whole stall fits. That's why nothing happens for a few percent and then it jumps.</p>
 
-      <h2>Why the same space isn't fair</h2>
-      <p>Peeing takes about the same time for everyone. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2808647/" target="_blank" rel="noopener">One study</a> measured about 36 seconds for women and 37 for men. The difference is everything around it.</p>
+      <h2>Why women wait longer</h2>
       <ul>
-        <li><b>Stalls take up more room than urinals.</b> In my 50/50 layout, the men's side fits 8 fixtures and the women's side fits 7.</li>
-        <li><b>Each visit takes longer.</b> There's a door, a seat, and more clothes to deal with. Some visits also include changing a pad or tampon.</li>
-        <li><b>Women go a little more often.</b> <a href="https://pubmed.ncbi.nlm.nih.gov/2005688/" target="_blank" rel="noopener">One study</a> found 5.6 times a day, compared to 4.8 for men. Pregnancy and UTIs add more trips.</li>
-        <li><b>Women do more of the caregiving.</b> <a href="https://www.caregivingintheus.org/wp-content/uploads/2026/03/caregiving-in-us-2025.doi_.10.26419-2fppi.00373.001.pdf" target="_blank" rel="noopener">61% of family caregivers in the US are women</a>, and about a quarter of caregivers help someone use the toilet.</li>
+        <li><a href="https://sgsa.org.uk/wp-content/uploads/2026/05/A-case-study-in-toilets-Aoife-Hunt.pdf" target="_blank" rel="noopener">Time in a stadium restroom</a>: 2 min 35 sec for women, 1 min 28 sec for men</li>
+        <li><a href="https://www.irbnet.de/daten/iconda/CIB_DC24001.pdf" target="_blank" rel="noopener">Time per visit to pee</a>: 71 sec for women, 34 sec for men</li>
+        <li>Toilets and urinals that fit in the same space: 7 for women, 8 for men (my layout)</li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/2005688/" target="_blank" rel="noopener">Trips per day</a>: 5.6 for women, 4.8 for men</li>
+        <li><a href="https://theconversation.com/why-queues-for-womens-toilets-are-longer-than-mens-99763" target="_blank" rel="noopener">Women of menstruating age on their period at any time</a>: at least 20%</li>
+        <li><a href="https://c02.purpledshub.com/uploads/sites/41/2020/03/InvisibleWomen-intro-chapter-1-and-2-5521d0f.pdf" target="_blank" rel="noopener">UTIs</a>: 8 times more likely for women</li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/22129305/" target="_blank" rel="noopener">Trips per day with repeat UTIs</a>: 12, up from 7</li>
+        <li><a href="https://www.caregivingintheus.org/wp-content/uploads/2026/03/caregiving-in-us-2025.doi_.10.26419-2fppi.00373.001.pdf" target="_blank" rel="noopener">Family caregivers in the US</a>: 61% women, 38% men</li>
       </ul>
-      <p>None of these is huge by itself. But when a lot of people show up at once, small differences add up to a long line.</p>
 
-      <h2>So what's a fair split?</h2>
-      <p>Instead of splitting the space evenly, split it by how much each side needs:</p>
-      <pre class="equation">space needed = visits × time per visit × space per fixture</pre>
-      <p>For a crowd that's half women, that gives women about 62% of the space. If only a quarter of the crowd is women, it's about 35%. So there isn't one right number. It depends on who shows up.</p>
-
-      <h2>Smaller places</h2>
-      <p>For the small restaurant, the best split I found was 59% for women.</p>
-      <p>The café is the easiest fix. It has two single restrooms, so there's no wall to move. You just take the "men" and "women" signs off the doors. When anyone can use either room, the average wait drops from about 3 minutes to about 1 and a half.</p>
-
-      <h2>How big does a stall have to be?</h2>
-      <p>I sized the rooms using the <a href="https://www.ada.gov/law-and-regs/design-standards/2010-stds/" target="_blank" rel="noopener">ADA standards</a>. A wheelchair accessible stall has to be at least 60 inches wide and 59 inches deep (56 if the toilet hangs on the wall), and the door can't swing into that space. Once a restroom has 6 or more toilets and urinals, it also needs a narrower stall with grab bars, 35 to 37 inches wide.</p>
-
-      <h2>What this can't tell you</h2>
-      <p>This is a model, not a measurement. I couldn't find good numbers for some things, like how long it takes to change a pad or help someone in a stall, so I guessed. Every guess is marked in the table under the simulation.</p>
-      <p>As a check, I compared the total time people spend inside. My model gives 151 seconds for women and 113 for men. <a href="https://vtechworks.lib.vt.edu/items/0ab3b38f-6b97-48f9-b772-3926f8950f9e" target="_blank" rel="noopener">Rawls</a> measured 153 to 181 for women and 84 to 113 for men, so it's close, but a little fast for women.</p>
-      <p class="note">I checked the main ADA sizes, but this isn't a building plan. Real projects have to follow local codes.</p>
+      <h2>A fairer split</h2>
+      <p>I'd split the space by how much each side needs: visits, times the length of a visit, times the space each toilet or urinal takes up.</p>
+      <p>If half the crowd is women, that gives them about 62% of the space. If a quarter of the crowd is women, it's about 35%.</p>
+      <p>A café with two single restrooms is even easier. Let anyone use either one, and the average wait drops from about 3 minutes to about 1 and a half.</p>
+      <p>This is only a model, and some of the times are my best guesses. They're marked under "What goes into the times."</p>
 
       <h2>Sources</h2>
       <ul class="sources">
-        <li><a href="https://c02.purpledshub.com/uploads/sites/41/2020/03/InvisibleWomen-intro-chapter-1-and-2-5521d0f.pdf" target="_blank" rel="noopener">Caroline Criado Perez, <i>Invisible Women</i> (chapter 2)</a>. Where I got the idea, and the UTI number.</li>
-        <li><a href="https://sgsa.org.uk/wp-content/uploads/2026/05/A-case-study-in-toilets-Aoife-Hunt.pdf" target="_blank" rel="noopener">University of Greenwich stadium study (2025 data)</a>. How long people spend in stadium restrooms.</li>
-        <li><a href="https://phys.org/news/2017-07-lengths-restroom.html" target="_blank" rel="noopener">Ghent University queue study (2017)</a>. Queue math for different layouts, including shared restrooms.</li>
-        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2808647/" target="_blank" rel="noopener">Kumar et al., urine flow in healthy people</a>. How long peeing itself takes.</li>
-        <li><a href="https://www.irbnet.de/daten/iconda/CIB_DC24001.pdf" target="_blank" rel="noopener">Taipei restroom study (CIB)</a>. Time per visit for women and men.</li>
-        <li><a href="https://vtechworks.lib.vt.edu/items/0ab3b38f-6b97-48f9-b772-3926f8950f9e" target="_blank" rel="noopener">Rawls, <i>Restroom Usage in Selected Public Buildings</i> (Virginia Tech, 1988)</a>. What people do in there, and total time inside.</li>
-        <li><a href="https://www.mlit.go.jp/report/press/content/002006096.pdf" target="_blank" rel="noopener">Japan Ministry of Land, toilet guideline (2026, in Japanese)</a>. Urinal times and phone use.</li>
-        <li><a href="https://www.vri.co.jp/case/restroom_usage" target="_blank" rel="noopener">Tokyo mall stall sensors (in Japanese)</a>. How much longer stall visits get in winter.</li>
-        <li><a href="https://pubmed.ncbi.nlm.nih.gov/18264189/" target="_blank" rel="noopener">New Zealand handwashing survey (2007)</a>. Who washes and for how long.</li>
-        <li><a href="https://pubmed.ncbi.nlm.nih.gov/2005688/" target="_blank" rel="noopener">Burgio et al. (1991)</a>. How often women and men go in a day.</li>
-        <li><a href="https://theconversation.com/why-queues-for-womens-toilets-are-longer-than-mens-99763" target="_blank" rel="noopener">The Conversation, why queues for women's toilets are longer (2018)</a>. Periods and other reasons visits take longer.</li>
-        <li><a href="https://pubmed.ncbi.nlm.nih.gov/22129305/" target="_blank" rel="noopener">Arya et al. (2012)</a>. Women with repeat UTIs go about 12 times a day instead of 7.</li>
-        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6059455/" target="_blank" rel="noopener">Cystitis in primary care</a>. How many women get a UTI in a year.</li>
-        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6502976/" target="_blank" rel="noopener">Medina and Castillo-Pino (2019)</a>. How often UTIs come back.</li>
-        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4821440/" target="_blank" rel="noopener">Overactive bladder in women and men</a>. How common it is.</li>
-        <li><a href="https://www.caregivingintheus.org/wp-content/uploads/2026/03/caregiving-in-us-2025.doi_.10.26419-2fppi.00373.001.pdf" target="_blank" rel="noopener">AARP, <i>Caregiving in the US 2025</i></a>. Who takes care of older adults.</li>
-        <li><a href="https://www.census.gov/content/dam/Census/library/publications/2018/demo/p70-152.pdf" target="_blank" rel="noopener">US Census, <i>Americans With Disabilities: 2014</i></a>. How many adults use a wheelchair.</li>
-        <li><a href="https://www.ada.gov/law-and-regs/design-standards/2010-stds/" target="_blank" rel="noopener">2010 ADA Standards</a>. Minimum stall sizes.</li>
-        <li><a href="https://www.access-board.gov/ada/guides/chapter-6-toilet-rooms/" target="_blank" rel="noopener">US Access Board guide to toilet rooms</a>. The same rules, with drawings.</li>
-        <li><a href="https://codes.iccsafe.org/content/IPC2021P1/chapter-4-fixtures-faucets-and-fixture-fittings" target="_blank" rel="noopener">International Plumbing Code 2021, chapter 4</a>. Fixture spacing and counts.</li>
-        <li><a href="https://crp.trb.org/acrp0715/wp-content/themes/acrp-child/documents/010/original/acrp_rpt_130.pdf" target="_blank" rel="noopener">ACRP Report 130, airport restroom guidebook</a>. What typical restroom layouts look like.</li>
-        <li><a href="https://www.lawa.org/media/12443" target="_blank" rel="noopener">LAX restroom design standard</a>. Aisle and entrance sizes.</li>
+        <li><a href="https://c02.purpledshub.com/uploads/sites/41/2020/03/InvisibleWomen-intro-chapter-1-and-2-5521d0f.pdf" target="_blank" rel="noopener">Caroline Criado Perez, <i>Invisible Women</i> (chapter 2)</a></li>
+        <li><a href="https://sgsa.org.uk/wp-content/uploads/2026/05/A-case-study-in-toilets-Aoife-Hunt.pdf" target="_blank" rel="noopener">University of Greenwich stadium study (2025 data)</a></li>
+        <li><a href="https://phys.org/news/2017-07-lengths-restroom.html" target="_blank" rel="noopener">Ghent University queue study (2017)</a></li>
+        <li><a href="https://www.irbnet.de/daten/iconda/CIB_DC24001.pdf" target="_blank" rel="noopener">Taipei restroom study (CIB)</a></li>
+        <li><a href="https://vtechworks.lib.vt.edu/items/0ab3b38f-6b97-48f9-b772-3926f8950f9e" target="_blank" rel="noopener">Rawls, <i>Restroom Usage in Selected Public Buildings</i> (Virginia Tech, 1988)</a></li>
+        <li><a href="https://www.mlit.go.jp/report/press/content/002006096.pdf" target="_blank" rel="noopener">Japan Ministry of Land, toilet guideline (2026, in Japanese)</a></li>
+        <li><a href="https://www.vri.co.jp/case/restroom_usage" target="_blank" rel="noopener">Tokyo mall stall sensors (in Japanese)</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/18264189/" target="_blank" rel="noopener">New Zealand handwashing survey (2007)</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/2005688/" target="_blank" rel="noopener">Burgio et al. (1991)</a></li>
+        <li><a href="https://theconversation.com/why-queues-for-womens-toilets-are-longer-than-mens-99763" target="_blank" rel="noopener">The Conversation, why queues for women's toilets are longer (2018)</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/22129305/" target="_blank" rel="noopener">Arya et al. (2012)</a></li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6059455/" target="_blank" rel="noopener">Cystitis in primary care</a></li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6502976/" target="_blank" rel="noopener">Medina and Castillo-Pino (2019)</a></li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4821440/" target="_blank" rel="noopener">Overactive bladder in women and men</a></li>
+        <li><a href="https://www.caregivingintheus.org/wp-content/uploads/2026/03/caregiving-in-us-2025.doi_.10.26419-2fppi.00373.001.pdf" target="_blank" rel="noopener">AARP, <i>Caregiving in the US 2025</i></a></li>
+        <li><a href="https://www.census.gov/content/dam/Census/library/publications/2018/demo/p70-152.pdf" target="_blank" rel="noopener">US Census, <i>Americans With Disabilities: 2014</i></a></li>
+        <li><a href="https://www.ada.gov/law-and-regs/design-standards/2010-stds/" target="_blank" rel="noopener">2010 ADA Standards</a></li>
+        <li><a href="https://www.access-board.gov/ada/guides/chapter-6-toilet-rooms/" target="_blank" rel="noopener">US Access Board guide to toilet rooms</a></li>
+        <li><a href="https://codes.iccsafe.org/content/IPC2021P1/chapter-4-fixtures-faucets-and-fixture-fittings" target="_blank" rel="noopener">International Plumbing Code 2021, chapter 4</a></li>
+        <li><a href="https://crp.trb.org/acrp0715/wp-content/themes/acrp-child/documents/010/original/acrp_rpt_130.pdf" target="_blank" rel="noopener">ACRP Report 130, airport restroom guidebook</a></li>
+        <li><a href="https://www.lawa.org/media/12443" target="_blank" rel="noopener">LAX restroom design standard</a></li>
       </ul>
-      <p class="note">All links checked Dec 29, 2026. If one breaks, <a href="mailto:ethanwhiiite@gmail.com">let me know</a>.</p>
     </div>
   </article>
 

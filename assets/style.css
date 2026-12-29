@@ -339,6 +339,7 @@ img.cover.card-art { aspect-ratio: 1.586 / 1; }
 @media (min-width: 800px) { .bathsim { position: relative; left: 50%; width: min(1068px, calc(100vw - 64px)); transform: translateX(-50%); } }
 .bathsim [hidden] { display: none !important; }
 .bathsim canvas { display: block; width: 100%; }
+.bs-waits, #bs-splitBox { max-width: 688px; margin-inline: auto !important; }  /* line up with the text column */
 .bathsim fieldset { border: 0; margin: 0 0 16px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; }
 .bathsim legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .bathsim label { display: block; text-align: center; }
@@ -356,5 +357,3 @@ img.cover.card-art { aspect-ratio: 1.586 / 1; }
 .bathsim summary { padding: 10px 0; text-align: center; cursor: pointer; }
 .bathsim th, .bathsim td { white-space: normal; vertical-align: top; padding: 8px; }
 .bathsim details p { text-align: left; margin-top: 12px; }
-.bath-video { margin: 0; }
-.bath-video video { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--radius); }

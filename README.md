@@ -8,7 +8,7 @@ Plain HTML/CSS/JS. No build step, no frameworks.
 - `resume.html` — Resume
 - `consulting.html`, `consulting-request.html`, `consulting-volunteer.html` — Redirects only. Polyhex moved to its own site (repo `ewhites/polyhex`). To change the address, edit the URL in these 3 files plus the Polyhex links in `index.html` and `resume.html`
 - `posts/how-to-learn-physics.html` — "How to learn physics" post (its diagram is drawn by Mermaid, loaded from cdn.jsdelivr.net)
-- `posts/why-bathroom-sizes-are-sexist.html` — Bathroom post. The live simulation is `assets/bathroom-model.js` (the queue model and its numbers) and `assets/bathroom-sim.js` (the drawing). The video is in `assets/bathrooms/`
+- `posts/why-bathroom-sizes-are-sexist.html` — Bathroom post. The live simulation is `assets/bathroom-model.js` (the queue model and its numbers) and `assets/bathroom-sim.js` (the drawing).
 - `posts/_template.html` — Copy this to start a new post (files starting with `_` are not published by GitHub Pages)
 - `assets/style.css` — All styling, colors at the top
 - `assets/backend.js` — Comments (talks to the `site-api` backend)
